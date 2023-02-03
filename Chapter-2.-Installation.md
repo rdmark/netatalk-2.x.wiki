@@ -1,5 +1,3 @@
-<html>
-<body>
 # Chapter 2. Installation
 
 [How to obtain Netatalk](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1164557)
