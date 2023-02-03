@@ -1,4 +1,17 @@
-# Chapter 2. Installation
+<html>
+<body>
+<!--StartFragment--><div xmlns="" id="header" style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><div id="menlinks"><a href="https://netatalk.sourceforge.io/" title="Return to Netatalk home">[main]</a><span> </span><a href="https://sourceforge.net/apps/mediawiki/netatalk/index.php?title=Main_Page" title="Netatalk Wiki">[wiki]</a><span> </span><a href="https://netatalk.sourceforge.io/2.2/htmldocs" title="Netatalk Manual">[documentation]</a><span> </span><a href="http://sourceforge.net/project/showfiles.php?group_id=8642" title="Download Netatalk from sourceforge">[downloads]</a><span> </span><a href="https://netatalk.sourceforge.io/support.php" title="Support">[support]</a><span> </span><a href="https://netatalk.sourceforge.io/links.php" title="Netatalk related links">[links]</a><span> </span><img src="https://netatalk.sourceforge.io/gfx/end.gif" alt="" width="125" height="7"></div></div><div class="navheader" style="color: rgb(0, 0, 0); font-family: &quot;Times New Roman&quot;; font-size: medium; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; white-space: normal; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+
+Chapter 2. Installation
+--
+Prev | Next
+
+</div><!--EndFragment-->
+</body>
+</html>[[main]](https://netatalk.sourceforge.io/) [[wiki]](https://sourceforge.net/apps/mediawiki/netatalk/index.php?title=Main_Page) [[documentation]](https://netatalk.sourceforge.io/2.2/htmldocs) [[downloads]](http://sourceforge.net/project/showfiles.php?group_id=8642) [[support]](https://netatalk.sourceforge.io/support.php) [[links]](https://netatalk.sourceforge.io/links.php) 
+Chapter 2. Installation
+[Prev](https://netatalk.sourceforge.io/2.2/htmldocs/intro.html) 	 	 [Next](https://netatalk.sourceforge.io/2.2/htmldocs/configuration.html)
+Chapter 2. Installation
 Table of Contents
 
 [How to obtain Netatalk](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1164557)
@@ -176,3 +189,4 @@ When the process finished you can use
 
 $> make install
 to install the binaries and documentation (must be done as "root" when using default locations).
+
