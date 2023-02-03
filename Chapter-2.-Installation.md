@@ -74,15 +74,15 @@ $> ./bootstrap
 ```
 
 ## Compiling Netatalk
-###Prerequisites
-####System requirements
+### Prerequisites
+### System requirements
 Your system needs to meet the following requirements:
 
 A C compiler, Netatalk compiles fine with gcc > 2.7.95
 
 To be able to compile with AFP3 support, your system has to support large files (>2GB).
 
-####Note
+### Note
 On linux systems glibc > 2.2 is required.
 
 Required third party software
@@ -96,10 +96,10 @@ http://www.oracle.com/database/berkeley-db/index.html
 
 and follow the installation instructions.
 
-###Optional third party software
+## Optional third party software
 Netatalk can use the following third party software to enhance it's functionality.
 
-Libgcrypt (recommended) and OpenSSL
+### Libgcrypt (recommended) and OpenSSL
 
 Required for encrypted passwords. Without it, the password will be sent over the network in clear text. Libgcrypt is needed for DHX2. OpenSSL is needed for the older DHCAST128 (aka DHX).
 
@@ -107,7 +107,7 @@ Libgcrypt can be downloaded from: http://directory.fsf.org/project/libgcrypt/.
 
 OpenSSL can be downloaded from: http://www.openssl.org/.
 
-OpenSLP
+### OpenSLP
 
 SLP (Service Location Protocol) is an IETF standards track protocol that provides a framework to allow networking applications to discover the existence, location, and configuration of networked services in enterprise networks.
 
@@ -115,7 +115,7 @@ Mac OS 8.5 - Mac OS X 10.4 use SLP to locate AFP servers.
 
 You can download OpenSLP from: http://www.openslp.org/.
 
-Avahi or mDNSResponder
+### Avahi or mDNSResponder
 
 Mac OS X 10.2 and later prefer Bonjour (aka Zeroconf). Netatalk can advertise AFP server and Time Machine volume by using Avahi or mDNSResponder.
 
@@ -127,7 +127,7 @@ Starting with Netatalk 2.2.3, mDNSResponder is also available.
 
 You can download mDNSResponder from: http://developer.apple.com/bonjour/.
 
-TCP wrappers
+### TCP wrappers
 
 Wietse Venema's network logger, also known as TCPD or LOG_TCP.
 
@@ -135,20 +135,20 @@ Security options are: access control per host, domain and/or service; detection 
 
 TCP Wrappers can be downloaded from: ftp://ftp.porcupine.org/pub/security/
 
-PAM
+### PAM
 
 PAM provides a flexible mechanism for authenticating users. PAM was invented by SUN Microsystems. Linux-PAM is a suite of shared libraries that enable the local system administrator to choose how applications authenticate users.
 
 You can get the Linux PAM documentation and sources from http://www.kernel.org/pub/linux/libs/pam/.
 
-iconv
+### iconv
 
 iconv provides conversion routines for many character encodings. Netatalk uses it to provide charsets it does not have built in conversions for, like ISO-8859-1. On glibc systems, Netatalk can use the glibc provided iconv implementation. Otherwise you can use the GNU libiconv implementation.
 
 You can download GNU libiconv from: http://www.gnu.org/software/libiconv/.
 
-##Compiling Netatalk
-###Configuring the build
+## Compiling Netatalk
+### Configuring the build
 To build the binaries, first run the program ./configure in the source directory. This should automatically configure Netatalk for your operating system. If you have unusual needs, then you may wish to run
 
 ```
