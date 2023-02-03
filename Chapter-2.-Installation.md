@@ -2,15 +2,6 @@
 <body>
 Chapter 2. Installation
 --
-Prev | Next
-
-</div><!--EndFragment-->
-</body>
-</html>[[main]](https://netatalk.sourceforge.io/) [[wiki]](https://sourceforge.net/apps/mediawiki/netatalk/index.php?title=Main_Page) [[documentation]](https://netatalk.sourceforge.io/2.2/htmldocs) [[downloads]](http://sourceforge.net/project/showfiles.php?group_id=8642) [[support]](https://netatalk.sourceforge.io/support.php) [[links]](https://netatalk.sourceforge.io/links.php) 
-Chapter 2. Installation
-[Prev](https://netatalk.sourceforge.io/2.2/htmldocs/intro.html) 	 	 [Next](https://netatalk.sourceforge.io/2.2/htmldocs/configuration.html)
-Chapter 2. Installation
-Table of Contents
 
 [How to obtain Netatalk](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1164557)
 [Binary packages](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1164574)
