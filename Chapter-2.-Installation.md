@@ -1,20 +1,11 @@
-# Chapter 2. Installation
+# Installation
 
-[How to obtain Netatalk](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1164557)
-[Binary packages](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1164574)
-[Source packages](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1203214)
-[Compiling Netatalk](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1203407)
-[Prerequisites](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#id1203412)
-[Compiling Netatalk](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html#compiling-netatalk)
-Warning
-If you have previously used an older version of Netatalk, please read the chapter about [upgrading](https://netatalk.sourceforge.io/2.2/htmldocs/upgrade.html) first !!!
+## How to obtain Netatalk
+Please have a look at the Netatalk 2.x page on GitHub for the most recent information on this issue.
 
-How to obtain Netatalk
-Please have a look at the netatalk page on sourceforge for the most recent informations on this issue.
+https://github.com/rdmark/Netatalk-2.x
 
-http://sourceforge.net/projects/netatalk/
-
-Binary packages
+## Binary packages
 Binary packages of Netatalk are included in some Linux and UNIX distributions. You might want to have a look at the usual locations, too.
 
 Ubuntu package: https://launchpad.net/ubuntu
@@ -39,45 +30,59 @@ OpenBSD ports:http://openports.se/search.php
 
 etc.
 
-Source packages
+## Source packages
 Tarballs
-Prepacked tarballs in .tar.gz and tar.bz2 format are available on the netatalk page on [sourceforge](http://netatalk.sourceforge.net/).
+Prepacked tarballs in .tar.gz and .zip formats are available on the Releases page on [HitHub](https://github.com/rdmark/Netatalk-2.x/releases).
 
-Read-only Git
+## Read-only Git
 Downloading the Git repository can be done quickly and easily.
 
 Make sure you have Git installed. which git should produce a path to git.
 
+```
 $> which git
 /usr/bin/git
+```
+
 If you don't have one make a source directory. cd to this directory.
 
+```
 $> mkdir /path/to/new/source/dir
 $> cd /path/to/new/source/dir
+```
+
 Now get the source:
 
-$> git clone git://netatalk.git.sourceforge.net/gitroot/netatalk/netatalk
+```
+$> git clone https://github.com/rdmark/Netatalk-2.x.git
 Initialized empty Git repository in /path/to/new/source/dir/netatalk/.git/
 remote: Counting objects: 2503, done.
+```
+
 ...
 This will create a local directory called "netatalk" containing a complete and fresh copy of the whole Netatalk source from the Git repository.
 
 In order to keep your repository copy updated, occasionally run:
 
+```
 $> git pull
+```
 Now cd to the netatalk directory and run ./bootstrap. This will create the configure script required in the next step.
 
+```
 $> ./bootstrap
-Compiling Netatalk
-Prerequisites
-System requirements
+```
+
+## Compiling Netatalk
+###Prerequisites
+####System requirements
 Your system needs to meet the following requirements:
 
 A C compiler, Netatalk compiles fine with gcc > 2.7.95
 
 To be able to compile with AFP3 support, your system has to support large files (>2GB).
 
-Note
+####Note
 On linux systems glibc > 2.2 is required.
 
 Required third party software
@@ -89,9 +94,9 @@ In case Berkeley DB is not installed on your system, please download it from:
 
 http://www.oracle.com/database/berkeley-db/index.html
 
-and follow the [installation instructions](https://netatalk.sourceforge.io/2.2/htmldocs/installation.html).
+and follow the installation instructions.
 
-Optional third party software
+###Optional third party software
 Netatalk can use the following third party software to enhance it's functionality.
 
 Libgcrypt (recommended) and OpenSSL
@@ -142,37 +147,48 @@ iconv provides conversion routines for many character encodings. Netatalk uses i
 
 You can download GNU libiconv from: http://www.gnu.org/software/libiconv/.
 
-Compiling Netatalk
-Configuring the build
+##Compiling Netatalk
+###Configuring the build
 To build the binaries, first run the program ./configure in the source directory. This should automatically configure Netatalk for your operating system. If you have unusual needs, then you may wish to run
 
+```
 $> ./configure --help
+```
 to see what special options you can enable.
 
 The most used configure options are:
 
+```
 --enable-[redhat-sysv/redhat-systemd/suse-sysv/suse-systemd/gentoo/netbsd/debian/systemd/fhs]
+```
 
 This option helps netatalk to determine where to install the start scripts.
 
+```
 --with-bdb=/path/to/bdb/installation/
+```
 
 In case you installed Berkeley DB in a non-standard location, you will have to give the install location to netatalk, using this switch.
 
 Now run configure with any options you need
-
+```
 $> ./configure [arguments] [--with-bdb=/bdb/install/path]
+```
 Configure will end up in an overview showing the settings the Netatalk Makefiles have been created with.
 
 If this step fails please visit the [troubleshooting guide](http://netatalk.sourceforge.net/wiki/index.php/Troubleshooting).
 
 Next, running
-
+```
 $> make
+```
+
 should produce the Netatalk binaries (this step can take several minutes to complete).
 
 When the process finished you can use
 
+```
 $> make install
+```
 to install the binaries and documentation (must be done as "root" when using default locations).
 
