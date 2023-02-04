@@ -2,7 +2,7 @@
 Netatalk supplies two different transport protocols for AFP services and both can run at the same time. Classic AFP over AppleTalk requires the afpd and atalkd daemons. AFP over IP only requires afpd.
 
 ## Setting up the AFP file server
-AFP (the Apple Filing Protocol) is the protocol Apple Macintoshes use for file services. The protocol has evolved over the years. The latest changes to the protocol, called "AFP 3.3", were added with the release of Snow Leopard (Mac OS X 10.6).
+AFP (the Apple Filing Protocol) is the protocol Apple Macintoshes use for file services. The protocol has evolved over the years. Netatalk 2.x supports up to *AFP 3.3* which was added with the release of Snow Leopard (Mac OS X 10.6).
 
 AFP3 brought some big changes. For the first time, AFP3 supports pathnames up to 65535 characters. It is virtually unlimited. Netatalk 2.x supports filenames up to 255 characters because Mac OS X 10.4 and earlier can use it up to 255 characters (actually 255 bytes leading to 85-255 chars depending on the glyphs used), Decomposed UTF-8 (UTF8-MAC) is used on the wire and large files (>4GB) are supported.
 
@@ -10,7 +10,7 @@ The afpd daemon offers the fileservices to Apple Clients. It's configured using 
 
 Mac OS X 10.5 (Leopard) added support for Time Machine backups over AFP. Two new functions ensure that backups are written to spinning disk, not just in the server's cache. Different host operating systems honour this cache flushing differently. To make a volume a Time Machine target use the AppleVolumes.default(5) volume option tm.
 
-Starting with Netatalk 2.1 UNIX symlinks can be used on the server. Semantics are the same as for eg NFS, ie they are not resolved on the server side but instead it's completely up to the client to resolve them, resulting in links that point somewhere inside the clients filesystem view.
+Starting with Netatalk 2.1 UNIX symlinks can be used on the server. Semantics are the same as for eg NFS, i.e. they are not resolved on the server side but instead it's completely up to the client to resolve them, resulting in links that point somewhere inside the clients filesystem view.
 
 ### afpd.conf
 afpd.conf is the configuration file used by afpd to determine the behaviour and configuration of the different virtual file servers that it provides. Any line not prefixed with '#' is interpreted.
@@ -38,7 +38,7 @@ Unlike other protocols like smb or nfs, the AFP protocol mostly refers to files 
 
 Every file in an AFP volume has to have a unique file ID, IDs must, according to the specs, never be reused, and IDs are 32 bit numbers (Directory IDs use the same ID pool). So, after ~4 billion files/folders have been written to an AFP volume, the ID pool is depleted and no new file can be written to the volume. No whining please :-)
 
-Netatalk needs to map IDs to files and folders in the host filesystem. To achieve this, several different CNID backends are available and can be choosed by the cnidscheme option in the AppleVolumes.default(5) configuration file. A CNID backend is basically a database storing ID <-> name mappings.
+Netatalk needs to map IDs to files and folders in the host filesystem. To achieve this, several different CNID backends are available and can be chosen by the cnidscheme option in the AppleVolumes.default(5) configuration file. A CNID backend is basically a database storing ID <-> name mappings.
 
 The CNID Databases are by default located in the .AppleDB folder in every afpd volume root. With the new ADv2 format, afpd stores the files/directories ID in the corresponding .AppleDouble file as well.
 
@@ -58,17 +58,13 @@ Be careful with CNID databases for volumes that are mounted via NFS. That is a p
 * Important
 In order to update between Netatalk releases using different BerkeleyDB library versions, follow this steps:
 
-Stop the to be upgraded old version of Netatalk
+1. Stop the to be upgraded old version of Netatalk
+1. Using the old BerkeleyDB utilities run db_recover -h <path to .AppleDB>
+1. Using the new BerkeleyDB utilities run db_upgrade -v -h <path to .AppleDB> -f cnid2.db
+1. Again using the new BerkeleyDB utilities run db_checkpoint -1 -h <path to .AppleDB>
+1. Start the the new version of Netatalk
 
-Using the old BerkeleyDB utilities run db_recover -h <path to .AppleDB>
-
-Using the new BerkeleyDB utilities run db_upgrade -v -h <path to .AppleDB> -f cnid2.db
-
-Again using the new BerkeleyDB utilities run db_checkpoint -1 -h <path to .AppleDB>
-
-Start the the new version of Netatalk
-
-Note that the first version to appear after Netatalk 2.1 ie Netatalk 2.1.1, will support BerkeleyDB updates on the fly without manual intervention. In other words Netatalk 2.1 does contain code to prepare the BerkeleyDB database for upgrades and to upgrade it in case it has been prepared before. That means it can't upgrade a 2.0.x version because that one didn't prepare the database.
+Note that the first version to appear after Netatalk 2.1 i.e. Netatalk 2.1.1, will support BerkeleyDB updates on the fly without manual intervention. In other words Netatalk 2.1 does contain code to prepare the BerkeleyDB database for upgrades and to upgrade it in case it has been prepared before. That means it can't upgrade a 2.0.x version because that one didn't prepare the database.
 
 ### cdb
 The "concurrent database" backend is based on sleepycat's Berkeley DB. With this backend, several afpd daemons access the CNID database directly. Berkeley DB locking is used to synchronize access, if more than one afpd process is active for a volume. The drawback is, that the crash of a single afpd process might corrupt the database. cdb should only be used when sharing home directories for a larger number of users and it has been determined that a large number of cnid_dbd processes is problematic.
@@ -82,7 +78,7 @@ This is the default backend starting with Netatalk 2.1.
 tdb is another persistent CNID database, it's Samba's Trivial Database. It could be used instead of cdb for user volumes.
 
 * Important
-Only ever use it for volumes that are not shared and accessed by multiple clients at once !
+Only ever use it for volumes that are not shared and accessed by multiple clients at once!
 
 This backend is also used internally (as in-memory CNID database) as a fallback in case opening the primary database can't be opened, because tdb can work as in-memory database. This of course means upon restart the CNIDs are gone.
 
