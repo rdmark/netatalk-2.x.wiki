@@ -21,7 +21,9 @@ Format: - [options] to specify options for the default server and/or "Server nam
 
 Leaving the afpd.conf file empty equals to the following configuration:
 
+```
 - -tcp -noddp -uamlist uams_dhx.so,uams_dhx2.so -nosavepassword
+```
 For a more detailed explanation of the available options, please refer to the afpd.conf(5) man page.
 
 ## AppleVolumes.default
