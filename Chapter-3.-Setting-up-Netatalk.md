@@ -334,8 +334,9 @@ At startup time, atalkd will add the real settings (address and network and even
 ### Example 3.2. atalkd.conf containing one entry after atalkd started
 ```
 eth0 -phase 2 -net 0-65534 -addr 65280.166
-atalkd filled in the AppleTalk settings that apply to this network segment. A netrange of 0-65534 indicates that there is no AppleTalk router present, so atalkd will fetch an address that matches the following criteria: netrange from inside the so called "startup range" 65280-65533 and a node address between 142 and 255.
 ```
+atalkd filled in the AppleTalk settings that apply to this network segment. A netrange of 0-65534 indicates that there is no AppleTalk router present, so atalkd will fetch an address that matches the following criteria: netrange from inside the so called "startup range" 65280-65533 and a node address between 142 and 255.
+
 
 When using several interfaces you have to add them line by line following the "-dontroute" switch in atalkd.conf.
 
