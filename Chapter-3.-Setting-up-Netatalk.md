@@ -1,7 +1,7 @@
 # File Services
 Netatalk supplies two different transport protocols for AFP services and both can run at the same time. Classic AFP over AppleTalk requires the afpd and atalkd daemons. AFP over IP only requires afpd.
 
-# Setting up the AFP file server
+## Setting up the AFP file server
 AFP (the Apple Filing Protocol) is the protocol Apple Macintoshes use for file services. The protocol has evolved over the years. The latest changes to the protocol, called "AFP 3.3", were added with the release of Snow Leopard (Mac OS X 10.6).
 
 AFP3 brought some big changes. For the first time, AFP3 supports pathnames up to 65535 characters. It is virtually unlimited. Netatalk 2.x supports filenames up to 255 characters because Mac OS X 10.4 and earlier can use it up to 255 characters (actually 255 bytes leading to 85-255 chars depending on the glyphs used), Decomposed UTF-8 (UTF8-MAC) is used on the wire and large files (>4GB) are supported.
@@ -12,7 +12,7 @@ Mac OS X 10.5 (Leopard) added support for Time Machine backups over AFP. Two new
 
 Starting with Netatalk 2.1 UNIX symlinks can be used on the server. Semantics are the same as for eg NFS, ie they are not resolved on the server side but instead it's completely up to the client to resolve them, resulting in links that point somewhere inside the clients filesystem view.
 
-## afpd.conf
+### afpd.conf
 afpd.conf is the configuration file used by afpd to determine the behaviour and configuration of the different virtual file servers that it provides. Any line not prefixed with '#' is interpreted.
 
 If afpd switches set on the command line are in conflict with afpd.conf settings, the latter will have higher priority.
@@ -26,14 +26,14 @@ Leaving the afpd.conf file empty equals to the following configuration:
 ```
 For a more detailed explanation of the available options, please refer to the afpd.conf(5) man page.
 
-## AppleVolumes.default
+### AppleVolumes.default
 The AppleVolumes.default file is used to define volumes that will by default be shown to all users, including users logged in as guest. A volume will not be presented in the chooser, if the user has no read access to the specified volume path.
 
 You can limit access to a specific volume by using the allow and deny options.
 
 For a more detailed explanation of the available options, please refer to the AppleVolumes.default(5) man page.
 
-## CNID backends
+### CNID backends
 Unlike other protocols like smb or nfs, the AFP protocol mostly refers to files and directories by ID and not by a path (the IDs are also called CNID, that means Catalog Node ID). A typical AFP request uses a directory ID and a filename, something like "server, please open the file named 'Test' in the directory with id 167". For example "Aliases" on the Mac basically work by ID (with a fallback to the absolute path in more recent AFP clients. But this applies only to Finder, not to applications).
 
 Every file in an AFP volume has to have a unique file ID, IDs must, according to the specs, never be reused, and IDs are 32 bit numbers (Directory IDs use the same ID pool). So, after ~4 billion files/folders have been written to an AFP volume, the ID pool is depleted and no new file can be written to the volume. No whining please :-)
@@ -44,7 +44,7 @@ The CNID Databases are by default located in the .AppleDB folder in every afpd v
 
 Starting with Netatalk 2.1 there is a command line utility called dbd available which can be used to verify, repair and rebuild the CNID database.
 
-Note
+* Note
 There are some CNID related things you should keep in mind when working with netatalk:
 
 Don't nest volumes.
@@ -55,7 +55,7 @@ If there's no more space on the filesystem left, the database will get corrupted
 
 Be careful with CNID databases for volumes that are mounted via NFS. That is a pretty audacious decision to make anyway, but putting a database there as well is really asking for trouble, i.e. database corruption. Use the dbpath: directive in the AppleVolumes.* configuration files to put the databases onto a local disk if you must use NFS mounted volumes.
 
-## Important
+* Important
 In order to update between Netatalk releases using different BerkeleyDB library versions, follow this steps:
 
 Stop the to be upgraded old version of Netatalk
@@ -70,23 +70,23 @@ Start the the new version of Netatalk
 
 Note that the first version to appear after Netatalk 2.1 ie Netatalk 2.1.1, will support BerkeleyDB updates on the fly without manual intervention. In other words Netatalk 2.1 does contain code to prepare the BerkeleyDB database for upgrades and to upgrade it in case it has been prepared before. That means it can't upgrade a 2.0.x version because that one didn't prepare the database.
 
-## cdb
+### cdb
 The "concurrent database" backend is based on sleepycat's Berkeley DB. With this backend, several afpd daemons access the CNID database directly. Berkeley DB locking is used to synchronize access, if more than one afpd process is active for a volume. The drawback is, that the crash of a single afpd process might corrupt the database. cdb should only be used when sharing home directories for a larger number of users and it has been determined that a large number of cnid_dbd processes is problematic.
 
-## dbd
+### dbd
 Access to the CNID database is restricted to the cnid_dbd daemon process. afpd processes communicate with the daemon for database reads and updates. The probability for database corruption is practically zero. As a database process gets spawned for each volume, you're probably better off using cdb for sharing home directories for a larger number of users.
 
 This is the default backend starting with Netatalk 2.1.
 
-## tdb
+### tdb
 tdb is another persistent CNID database, it's Samba's Trivial Database. It could be used instead of cdb for user volumes.
 
-Important
+* Important
 Only ever use it for volumes that are not shared and accessed by multiple clients at once !
 
 This backend is also used internally (as in-memory CNID database) as a fallback in case opening the primary database can't be opened, because tdb can work as in-memory database. This of course means upon restart the CNIDs are gone.
 
-## last
+### last
 The last backend is a semi-persistent backend. IDs will be reused and, what is much worse, you can get duplicate IDs. You should use it for sharing cdroms only, don't use it for sharing normal volumes.
 
 # Charsets/Unicode
@@ -110,37 +110,22 @@ In the past, Apple clients used single-byte charsets to communicate over the net
 
 Codepages defined by Apple include:
 
-MacArabic, MacFarsi
-
-MacCentralEurope
-
-MacChineseSimple
-
-MacChineseTraditional
-
-MacCroation
-
-MacCyrillic
-
-MacDevanagari
-
-MacGreek
-
-MacHebrew
-
-MacIcelandic
-
-MacJapanese
-
-MacKorean
-
-MacRoman
-
-MacRomanian
-
-MacThai
-
-MacTurkish
+* MacArabic, MacFarsi
+* MacCentralEurope
+* MacChineseSimple
+* MacChineseTraditional
+* MacCroatian
+* MacCyrillic
+* MacDevanagari
+* MacGreek
+* MacHebrew
+* MacIcelandic
+* MacJapanese
+* MacKorean
+* MacRoman
+* MacRomanian
+* MacThai
+* MacTurkish
 
 Starting with Mac OS X and AFP3, [UTF-8](http://www.utf-8.com/) is used. UTF-8 encodes Unicode characters in an ASCII compatible way, each Unicode character is encoded into 1-6 ASCII characters. UTF-8 is therefore not really a charset itself, it's an encoding of the Unicode charset.
 
