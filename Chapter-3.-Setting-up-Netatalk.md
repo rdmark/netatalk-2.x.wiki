@@ -387,6 +387,7 @@ So you should have atalkd act as a seed router on one or all active interfaces. 
 1. The so called "default zone" for this segment
 
 * Warning
+
 Unless you are the network admin yourself, consider asking her/him before changing anything related to AppleTalk routing, as changing these settings might have side effects for all of your AppleTalk network clients!
 
 In an AppleTalk network netranges have to be unique and must not overlap each other. Fortunately netatalk's atalkd is polite enough to check whether your settings are in conflict with already existing ones on the net. In such a case it simply discards your settings and tries to adapt the already established ones on the net (if in doubt, always check syslog for details).
@@ -403,17 +404,12 @@ Given, you finished the steps outlined above, you might want to edit atalkd.conf
 
 You'll have to set the following options in atalkd.conf:
 
-```
--net (use reasonable values between 1-65279 for each interface)
-```
+* -net (use reasonable values between 1-65279 for each interface)
 
 In case, this value is suppressed but -addr is present, the netrange from this specific address will be used
 
-```
--addr (the net part must match the -net settings if present, the node address should be between 142 and 255)
-
--zone (can be used multiple times in one single line, the first entry is the default zone)
-```
+* -addr (the net part must match the -net settings if present, the node address should be between 142 and 255)
+* -zone (can be used multiple times in one single line, the first entry is the default zone)
 
 Note that you are able to set up "zone mapping", that means publishing exactly the same zone name on all AppleTalk segments, as well as providing more than one single zone name per interface. Dumb AppleTalk devices, like LaserWriters, will always register themselves in the default zone (the first zone entry you use in atalkd.conf per interface), more intelligent ones will have the ability to choose one specific zone via a user interface.
 
