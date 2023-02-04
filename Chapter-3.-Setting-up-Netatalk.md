@@ -285,21 +285,20 @@ For Solaris/ZFS: ZFS Volumes
 
 You should configure a ZFS ACL know for any volume you want to use with Netatalk:
 
+```
 aclinherit = passthrough
 aclmode = passthrough (if available)
+```
 For an explanation of what this knob doea and how to apply it, check your hosts ZFS documentation (eg man zfs).
 
 ### Authentication Domain
 
 Your server and the clients must be part of a security association where identity data is coming from a common source. ACLs in Darwin are based on UUIDs and so is the ACL specification in AFP 3.2. Therefor your source of identity data has to provide an attribute for every user and group where a UUID is stored as a ASCII string. In other words:
 
-you need an Open Directory Server or an LDAP server where you store UUIDs in some attribute
-
-your clients must be configured to use this server
-
-your server should be configured to use this server via nsswitch and PAM
-
-configure Netatalk via afp_ldap.conf so that Netatalk is able to retrieve the UUID for users and groups via LDAP search queries
+* you need an Open Directory Server or an LDAP server where you store UUIDs in some attribute
+* your clients must be configured to use this server
+* your server should be configured to use this server via nsswitch and PAM
+* configure Netatalk via afp_ldap.conf so that Netatalk is able to retrieve the UUID for users and groups via LDAP search queries
 
 # AppleTalk
 AppleTalk, the network protocol family founded by Apple, contains different protocols for different uses (address resolution, address/name mapping, service location, establishing connections, and the like)
