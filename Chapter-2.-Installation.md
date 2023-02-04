@@ -159,16 +159,16 @@ to see what special options you can enable.
 The most used configure options are:
 
 ```
---enable-[redhat-sysv/redhat-systemd/suse-sysv/suse-systemd/gentoo/netbsd/debian/systemd/fhs]
+--enable-[systemd/redhat-sysv/suse-sysv/gentoo/debian/netbsd]
 ```
 
-This option helps netatalk to determine where to install the start scripts.
+This option helps Netatalk to determine where to install the start scripts. The `--enable-systemd` option is cross-platform and should work with most contemporary Linux or *BSD variants that have adopted systemd.
 
 ```
 --with-bdb=/path/to/bdb/installation/
 ```
 
-In case you installed Berkeley DB in a non-standard location, you will have to give the install location to netatalk, using this switch.
+In case you installed Berkeley DB in a non-standard location, you will have to give the install location to Netatalk, using this switch.
 
 Now run configure with any options you need
 ```
