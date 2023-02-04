@@ -1,7 +1,7 @@
 # Installation
 
 ## How to obtain Netatalk
-Please have a look at the Netatalk 2.x page on GitHub for the most recent information on this issue.
+Please have a look at the Netatalk 2.x page on GitHub for the most recent information on this topic.
 
 https://github.com/rdmark/Netatalk-2.x
 
