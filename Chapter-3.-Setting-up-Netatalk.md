@@ -381,11 +381,10 @@ In this case, other services, that depend on atalkd, might also fail.
 
 So you should have atalkd act as a seed router on one or all active interfaces. A seed router has to supply informations about:
 
-* The specific netrange on this segment
-* Its own AppleTalk address
-* The zones (one to many) available in this segment
-* The so called "default zone" for this segment
-
+1. The specific netrange on this segment
+1. Its own AppleTalk address
+1. The zones (one to many) available in this segment
+1. The so called "default zone" for this segment
 
 * Warning
 Unless you are the network admin yourself, consider asking her/him before changing anything related to AppleTalk routing, as changing these settings might have side effects for all of your AppleTalk network clients!
