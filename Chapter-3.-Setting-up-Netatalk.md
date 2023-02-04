@@ -386,6 +386,7 @@ So you should have atalkd act as a seed router on one or all active interfaces. 
 * The zones (one to many) available in this segment
 * The so called "default zone" for this segment
 
+
 * Warning
 Unless you are the network admin yourself, consider asking her/him before changing anything related to AppleTalk routing, as changing these settings might have side effects for all of your AppleTalk network clients!
 
