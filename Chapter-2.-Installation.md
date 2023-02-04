@@ -32,7 +32,7 @@ etc.
 
 ## Source packages
 Tarballs
-Prepacked tarballs in .tar.gz and .zip formats are available on the Releases page on [HitHub](https://github.com/rdmark/Netatalk-2.x/releases).
+Prepacked tarballs in .tar.gz and .zip formats are available on the Releases page on [GitHub](https://github.com/rdmark/Netatalk-2.x/releases).
 
 ## Read-only Git
 Downloading the Git repository can be done quickly and easily.
