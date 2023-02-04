@@ -6,32 +6,10 @@ Please have a look at the Netatalk 2.x page on GitHub for the most recent inform
 https://github.com/rdmark/Netatalk-2.x
 
 ## Binary packages
-Binary packages of Netatalk are included in some Linux and UNIX distributions. You might want to have a look at the usual locations, too.
-
-Ubuntu package: https://launchpad.net/ubuntu
-
-Debian package: http://packages.debian.org/
-
-various RPM package: http://rpmfind.net/
-
-Fedora/RHEL package: http://koji.fedoraproject.org/koji/search
-
-Gentoo package: http://packages.gentoo.org/
-
-openSUSE package: http://software.opensuse.org/
-
-Solaris package: http://www.blastwave.org/
-
-FreeBSD ports: http://www.freebsd.org/ports/index.html
-
-NetBSD pkgsrc: http://pkgsrc.se/search.php
-
-OpenBSD ports:http://openports.se/search.php
-
-etc.
+Binary packages of Netatalk are included in some Linux and UNIX distributions. You might want to have a look at the usual locations.
 
 ## Source packages
-Tarballs
+### Tarballs
 Prepacked tarballs in .tar.gz and .zip formats are available on the Releases page on [GitHub](https://github.com/rdmark/Netatalk-2.x/releases).
 
 ## Read-only Git
@@ -44,30 +22,9 @@ $> which git
 /usr/bin/git
 ```
 
-If you don't have one make a source directory. cd to this directory.
+Rather than reiterating basic git documentation here, please follow guides such as [Cloning a repository from GitHub](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) to create a local copy of the source code.
 
-```
-$> mkdir /path/to/new/source/dir
-$> cd /path/to/new/source/dir
-```
-
-Now get the source:
-
-```
-$> git clone https://github.com/rdmark/Netatalk-2.x.git
-Initialized empty Git repository in /path/to/new/source/dir/netatalk/.git/
-remote: Counting objects: 2503, done.
-```
-
-...
-This will create a local directory called "netatalk" containing a complete and fresh copy of the whole Netatalk source from the Git repository.
-
-In order to keep your repository copy updated, occasionally run:
-
-```
-$> git pull
-```
-Now cd to the netatalk directory and run ./bootstrap. This will create the configure script required in the next step.
+Now cd to the Netatalk directory and run ./bootstrap. This will create the configure script required in the next step.
 
 ```
 $> ./bootstrap
@@ -82,15 +39,17 @@ A C compiler, Netatalk compiles fine with gcc > 2.7.95
 
 To be able to compile with AFP3 support, your system has to support large files (>2GB).
 
-### Note
+* Note
 On linux systems glibc > 2.2 is required.
 
 Required third party software
 Netatalk makes use of sleepycats' Berkeley DB. At the time of writing, the following versions are supported:
 
-minimum 4.6.x
+* minimum 4.6.x
 
-In case Berkeley DB is not installed on your system, please download it from:
+In case Berkeley DB is not installed on your system, install the requisite package from the package manager, such as `libdb-dev` with Debian's apt. 
+
+If your package manager does not provide it, please download it from:
 
 http://www.oracle.com/database/berkeley-db/index.html
 
@@ -103,6 +62,8 @@ Netatalk can use the following third party software to enhance it's functionalit
 
 Required for encrypted passwords. Without it, the password will be sent over the network in clear text. Libgcrypt is needed for DHX2. OpenSSL is needed for the older DHCAST128 (aka DHX).
 
+On Debian Bullseye, the apt packages are `libgcrypt20-dev` and `libssl-dev`, respectively.
+
 Libgcrypt can be downloaded from: http://directory.fsf.org/project/libgcrypt/.
 
 OpenSSL can be downloaded from: http://www.openssl.org/.
@@ -113,6 +74,8 @@ SLP (Service Location Protocol) is an IETF standards track protocol that provide
 
 Mac OS 8.5 - Mac OS X 10.4 use SLP to locate AFP servers.
 
+On Debian's apt, the package is called `libslp-dev`.
+
 You can download OpenSLP from: http://www.openslp.org/.
 
 ### Avahi or mDNSResponder
@@ -120,6 +83,8 @@ You can download OpenSLP from: http://www.openslp.org/.
 Mac OS X 10.2 and later prefer Bonjour (aka Zeroconf). Netatalk can advertise AFP server and Time Machine volume by using Avahi or mDNSResponder.
 
 Avahi is a freely-available implementation of Zeroconf. Avahi must be build with DBUS support ( --enable-dbus).
+
+On Debian's apt, the package is called `libavahi-client-dev`.
 
 You can download Avahi from: http://www.avahi.org/.
 
