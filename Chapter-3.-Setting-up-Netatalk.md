@@ -99,7 +99,7 @@ Almost all of those characters sets defined 256 characters, where the first 128 
 
 To solve this problem new, larger character sets were defined. To make room for more character mappings, these character sets use at least 2 bytes to store a character. They are therefore referred to as multibyte character sets.
 
-One standardized multibyte charset encoding scheme is known as [unicode](http://www.unicode.org/). A big advantage of using a multibyte charset is that you only need one. There is no need to make sure two computers use the same charset when they are communicating.
+One standardized multibyte charset encoding scheme is known as [Unicode](http://www.unicode.org/). A big advantage of using a multibyte charset is that you only need one. There is no need to make sure two computers use the same charset when they are communicating.
 
 ## character sets used by Apple
 In the past, Apple clients used single-byte charsets to communicate over the network. Over the years Apple defined a number of codepages, western users will most likely be using the MacRoman codepage.
@@ -136,27 +136,18 @@ To support new AFP 3.x and older AFP 2.x clients at the same time, afpd needs to
 
 At the time of this writing, netatalk supports the following Apple codepages:
 
-MAC_CENTRALEUROPE
+* MAC_CENTRALEUROPE
+* MAC_CHINESE_SIMP
+* MAC_CHINESE_TRAD
+* MAC_CYRILLIC
+* MAC_GREEK
+* MAC_HEBREW
+* MAC_JAPANESE
+* MAC_KOREAN
+* MAC_ROMAN
+* MAC_TURKISH
 
-MAC_CHINESE_SIMP
-
-MAC_CHINESE_TRAD
-
-MAC_CYRILLIC
-
-MAC_GREEK
-
-MAC_HEBREW
-
-MAC_JAPANESE
-
-MAC_KOREAN
-
-MAC_ROMAN
-
-MAC_TURKISH
-
-## afpd handles three different character set options:
+afpd handles three different character set options:
 
 ### unixcodepage
 This is the codepage used internally by your operating system. If not specified and your system support Unix locales, afpd tries to detect the codepage, otherwise it defaults to ASCII. afpd uses this codepage to read its configuration files, so you can use extended characters for volume names, login messages, etc. see afpd.conf(5).
@@ -528,9 +519,8 @@ Timelord, an AppleTalk based time server, is useful on Classic Mac OS clients th
 
 Timelord and Tardis (the Mac OS client application) were originally developed at the University of Melbourne, with the former being reverse engineered as the `timelord` daemon for Netatalk.
 
-The University of Melbourne page for Timelord and Tardis (archived on archive.org) https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html
-
-Timelord and Tardis on the Macintosh Garden https://macintoshgarden.org/apps/tardis-and-timelord
+* [The University of Melbourne page for Timelord and Tardis (archived on archive.org)](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html)
+* [Timelord and Tardis on the Macintosh Garden](https://macintoshgarden.org/apps/tardis-and-timelord)
 
 For further information please have a look at the timelord(8) manual page.
 
