@@ -515,10 +515,9 @@ GhostScript is used to convert a PostScript job to PCL3 output suitable for a Co
 ### Using Netatalk as a time server for Macintoshes
 Timelord, an AppleTalk based time server, is useful on Classic Mac OS clients that do not support NTP.
 
-Timelord and Tardis (the Mac OS client application) were originally developed at the University of Melbourne, with the former being reverse engineered as the `timelord` daemon for Netatalk.
+The Macintosh version of the Timelord server was originally developed at the [University of Melbourne](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html), with the former being reverse engineered as the `timelord` daemon for Netatalk.
 
-* [The University of Melbourne page for Timelord and Tardis (archived on archive.org)](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html)
-* [Timelord and Tardis on the Macintosh Garden](https://macintoshgarden.org/apps/tardis-and-timelord)
+In order to synchronize the Macintosh system time with timelord, install the [Tardis Chooser extension](https://macintoshgarden.org/apps/tardis-and-timelord) and set the time via the Chooser. Tardis will automatically synchronize the time every time Mac OS boots.
 
 For further information please have a look at the timelord(8) manual page.
 
