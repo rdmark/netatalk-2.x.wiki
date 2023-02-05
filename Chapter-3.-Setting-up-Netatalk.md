@@ -485,6 +485,11 @@ Starting with Netatalk 2.0, direct CUPS integration is available. In this case, 
 
 There exists one special share named "cupsautoadd". If this is present in papd.conf, then all available CUPS queues will be served automagically using the parameters assigned to this global share. But subsequent printer definitions can be used to override these global settings for individual spoolers.
 
+Example syntax:
+```
+cupsautoadd:op=root:
+```
+
 ### Using AppleTalk printers
 Netatalk's papstatus(8) can be used to query AppleTalk printers, pap(1) to print to them. With psf(8) there exists a lpd filter program suitable for converting other formats (like text) to PostScript output, do page accounting and eventually change the page order using psorder(1). But these days, modern printing systems like CUPS can do the latter tasks for themselves in a more reliable way.
 
