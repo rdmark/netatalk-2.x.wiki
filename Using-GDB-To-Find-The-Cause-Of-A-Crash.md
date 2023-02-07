@@ -12,7 +12,10 @@ UID        PID  PPID  C STIME TTY          TIME CMD
 root      2396     1  0 12:39 ?        00:00:00 /usr/local/sbin/afpd ...
 test1     2398  2396  0 12:45 ?        00:00:00 /usr/local/sbin/afpd ...
 ...
+```
 now fire up gdb and tell it to connect to the afpd process, use the afpd path and pid as shown by ps
+```
+
 server:# gdb /usr/local/sbin/afpd 2398
 GNU gdb 5.3
 Copyright 2002 Free Software Foundation, Inc.
