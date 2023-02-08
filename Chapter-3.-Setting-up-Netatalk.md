@@ -210,7 +210,7 @@ Since "Randnum exchange"/"2-Way Randnum exchange" uses only 56 bit DES for encry
 
 Using the Kerberos V ("Client Krb v2") UAM, it's possible to implement real single sign on scenarios using Kerberos tickets. The password is not sent over the network. Instead, the user password is used to decrypt a service ticket for the appleshare server. The service ticket contains an encryption key for the client and some encrypted data (which only the appleshare server can decrypt). The encrypted portion of the service ticket is sent to the server and used to authenticate the user. Because of the way that the afpd service principal detection is implemented, this authentication method is vulnerable to man-in-the-middle attacks.
 
-For a more detailed overview over the technical implications of the different UAMs, please have a look at Apple's [File Server Security](http://developer.apple.com/documentation/Networking/Conceptual/AFP/Chapter_1/chapter_2_section_6.html) pages.
+For a more detailed overview over the technical implications of the different UAMs, please have a look at Apple's [File Server Security](https://web.archive.org/web/20040916191641/http://developer.apple.com/documentation/Networking/Conceptual/AFP/Chapter_1/chapter_2_section_6.html) pages.
 
 ## Using different authentication sources with specific UAMs
 Some UAMs provide the ability to use different authentication "backends", namely uams_cleartext.so, uams_dhx.so and uams_dhx2.so. They can use either classic Unix passwords from /etc/passwd (/etc/shadow) or PAM if the system supports that. uams_cleartext.so can be symlinked to either uams_passwd.so or uams_pam.so, uams_dhx.so to uams_dhx_passwd.so or uams_dhx_pam.so and uams_dhx2.so to uams_dhx2_passwd.so or uams_dhx2_pam.so.
@@ -237,7 +237,7 @@ Table 3.1. Netatalk UAM overview
 |Server support	|uams_guest.so	|uams_cleartxt.so	|uams_randnum.so	|uams_dhx.so	|uams_dhx2.so	|uams_gss.so
 |Password storage method	|None	|Either /etc/passwd (/etc/shadow) or PAM	|Passwords stored in clear text in a separate text file	|Either /etc/passwd (/etc/shadow) or PAM	|Either /etc/passwd (/etc/shadow) or PAM	|At the Kerberos Key Distribution Center*
 
-* Have a look at this [Kerberos overview](http://cryptnet.net/fdp/admin/kerby-infra/en/kerby-infra.html)
+* Have a look at this [Kerberos overview](https://web.archive.org/web/20070705043002/http://cryptnet.net/fdp/admin/kerby-infra/en/kerby-infra.html)
 
 ## SSH tunneling
 Tunneling and all sort of VPN stuff has nothing to do with AFP authentication and UAMs in general. But since Apple introduced an option called "Allow Secure Connections Using SSH" and many people tend to confuse both things, we'll speak about that here too.
@@ -515,7 +515,7 @@ GhostScript is used to convert a PostScript job to PCL3 output suitable for a Co
 ### Using Netatalk as a time server for Macintoshes
 Timelord, an AppleTalk based time server, is useful on Classic Mac OS clients that do not support NTP.
 
-The Macintosh version of the Timelord server was originally developed at the [University of Melbourne](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html), with the former being reverse engineered as the `timelord` daemon for Netatalk.
+The Macintosh version of the Timelord server was originally developed at the [University of Melbourne](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html), then eventually reverse engineered as the `timelord` daemon for Netatalk.
 
 In order to synchronize the Macintosh system time with timelord, install the [Tardis Chooser extension](https://macintoshgarden.org/apps/tardis-and-timelord) and set the time via the Chooser. Tardis will automatically synchronize the time every time Mac OS boots.
 
