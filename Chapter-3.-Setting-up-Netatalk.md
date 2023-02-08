@@ -59,9 +59,9 @@ Be careful with CNID databases for volumes that are mounted via NFS. That is a p
 In order to update between Netatalk releases using different BerkeleyDB library versions, follow this steps:
 
 1. Stop the to be upgraded old version of Netatalk
-1. Using the old BerkeleyDB utilities run db_recover -h <path to .AppleDB>
-1. Using the new BerkeleyDB utilities run db_upgrade -v -h <path to .AppleDB> -f cnid2.db
-1. Again using the new BerkeleyDB utilities run db_checkpoint -1 -h <path to .AppleDB>
+1. Using the old BerkeleyDB utilities run `db_recover -h <path to .AppleDB>`
+1. Using the new BerkeleyDB utilities run `db_upgrade -v -h <path to .AppleDB> -f cnid2.db`
+1. Again using the new BerkeleyDB utilities run `db_checkpoint -1 -h <path to .AppleDB>`
 1. Start the the new version of Netatalk
 
 Note that the first version to appear after Netatalk 2.1 i.e. Netatalk 2.1.1, will support BerkeleyDB updates on the fly without manual intervention. In other words Netatalk 2.1 does contain code to prepare the BerkeleyDB database for upgrades and to upgrade it in case it has been prepared before. That means it can't upgrade a 2.0.x version because that one didn't prepare the database.
