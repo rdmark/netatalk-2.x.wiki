@@ -82,7 +82,7 @@ You can download OpenSLP from: http://www.openslp.org/.
 
 Mac OS X 10.2 and later prefer Bonjour (aka Zeroconf). Netatalk can advertise AFP server and Time Machine volume by using Avahi or mDNSResponder.
 
-Avahi is a freely-available implementation of Zeroconf. Avahi must be build with DBUS support ( --enable-dbus).
+Avahi is a freely-available implementation of Zeroconf. When compiling the library yourself, Avahi must be built with DBUS support ( --enable-dbus).
 
 On Debian's apt, the package is called `libavahi-client-dev`.
 
