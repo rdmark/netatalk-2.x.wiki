@@ -1,12 +1,12 @@
 # File Services
-Netatalk supplies two different transport protocols for AFP services and both can run at the same time. Classic AFP over AppleTalk requires the afpd and atalkd daemons. AFP over IP only requires afpd.
+Netatalk supplies two different transport protocols for AFP services and both can run at the same time. Classic AFP over AppleTalk requires the **afpd** and **atalkd** daemons. AFP over IP only requires **afpd**.
 
 ## Setting up the AFP file server
 AFP (the Apple Filing Protocol) is the protocol Apple Macintoshes use for file services. The protocol has evolved over the years. Netatalk 2.x supports up to *AFP 3.3* which was added with the release of Snow Leopard (Mac OS X 10.6).
 
 AFP3 brought some big changes. For the first time, AFP3 supports pathnames up to 65535 characters. It is virtually unlimited. Netatalk 2.x supports filenames up to 255 characters because Mac OS X 10.4 and earlier can use it up to 255 characters (actually 255 bytes leading to 85-255 chars depending on the glyphs used), Decomposed UTF-8 (UTF8-MAC) is used on the wire and large files (>4GB) are supported.
 
-The afpd daemon offers the fileservices to Apple Clients. It's configured using the afpd.conf and the AppleVolumes.* files.
+The afpd daemon offers the fileservices to Apple Clients. It's configured using the `afpd.conf` and the `AppleVolumes.*` files.
 
 Mac OS X 10.5 (Leopard) added support for Time Machine backups over AFP. Two new functions ensure that backups are written to spinning disk, not just in the server's cache. Different host operating systems honour this cache flushing differently. To make a volume a Time Machine target use the AppleVolumes.default(5) volume option tm.
 
@@ -29,7 +29,7 @@ For a more detailed explanation of the available options, please refer to the af
 ### AppleVolumes.default
 The AppleVolumes.default file is used to define volumes that will by default be shown to all users, including users logged in as guest. A volume will not be presented in the chooser, if the user has no read access to the specified volume path.
 
-You can limit access to a specific volume by using the allow and deny options.
+You can limit access to a specific volume by using the `allow` and `deny` options.
 
 For a more detailed explanation of the available options, please refer to the AppleVolumes.default(5) man page.
 
@@ -42,18 +42,18 @@ Netatalk needs to map IDs to files and folders in the host filesystem. To achiev
 
 The CNID Databases are by default located in the .AppleDB folder in every afpd volume root. With the new ADv2 format, afpd stores the files/directories ID in the corresponding .AppleDouble file as well.
 
-Starting with Netatalk 2.1 there is a command line utility called dbd available which can be used to verify, repair and rebuild the CNID database.
+Starting with Netatalk 2.1 there is a command line utility called **dbd** available which can be used to verify, repair and rebuild the CNID database.
 
 * Note
 There are some CNID related things you should keep in mind when working with netatalk:
 
 Don't nest volumes.
 
-CNID backends are databases, so they turn afpd into a file server/database mix. Keep this in mind, killing an afpd process with kill -9 will likely leave the database unusable.
+CNID backends are databases, so they turn afpd into a file server/database mix. Keep this in mind, killing an afpd process with **kill -9** will likely leave the database unusable.
 
 If there's no more space on the filesystem left, the database will get corrupted. You can work around this by either using the -dbpath option and put the database files into another location or, if you use quotas, make sure the .AppleDB folder is owned by a user/group without a quota.
 
-Be careful with CNID databases for volumes that are mounted via NFS. That is a pretty audacious decision to make anyway, but putting a database there as well is really asking for trouble, i.e. database corruption. Use the dbpath: directive in the AppleVolumes.* configuration files to put the databases onto a local disk if you must use NFS mounted volumes.
+Be careful with CNID databases for volumes that are mounted via NFS. That is a pretty audacious decision to make anyway, but putting a database there as well is really asking for trouble, i.e. database corruption. Use the dbpath: directive in the `AppleVolumes.*` configuration files to put the databases onto a local disk if you must use NFS mounted volumes.
 
 * Important
 In order to update between Netatalk releases using different BerkeleyDB library versions, follow this steps:
@@ -64,10 +64,10 @@ In order to update between Netatalk releases using different BerkeleyDB library 
 1. Again using the new BerkeleyDB utilities run `db_checkpoint -1 -h <path to .AppleDB>`
 1. Start the the new version of Netatalk
 
-Note that the first version to appear after Netatalk 2.1 i.e. Netatalk 2.1.1, will support BerkeleyDB updates on the fly without manual intervention. In other words Netatalk 2.1 does contain code to prepare the BerkeleyDB database for upgrades and to upgrade it in case it has been prepared before. That means it can't upgrade a 2.0.x version because that one didn't prepare the database.
+Note that the first version to appear *after* Netatalk 2.1 i.e. Netatalk 2.1.1, will support BerkeleyDB updates on the fly without manual intervention. In other words Netatalk 2.1 does contain code to prepare the BerkeleyDB database for upgrades and to upgrade it in case it has been prepared before. That means it can't upgrade a 2.0.x version because that one didn't prepare the database.
 
 ### cdb
-The "concurrent database" backend is based on sleepycat's Berkeley DB. With this backend, several afpd daemons access the CNID database directly. Berkeley DB locking is used to synchronize access, if more than one afpd process is active for a volume. The drawback is, that the crash of a single afpd process might corrupt the database. cdb should only be used when sharing home directories for a larger number of users and it has been determined that a large number of cnid_dbd processes is problematic.
+The "concurrent database" backend is based on sleepycat's Berkeley DB. With this backend, several afpd daemons access the CNID database directly. Berkeley DB locking is used to synchronize access, if more than one afpd process is active for a volume. The drawback is, that the crash of a single afpd process might corrupt the database. cdb should only be used when sharing home directories for a larger number of users and it has been determined that a large number of **cnid_dbd** processes is problematic.
 
 ### dbd
 Access to the CNID database is restricted to the cnid_dbd daemon process. afpd processes communicate with the daemon for database reads and updates. The probability for database corruption is practically zero. As a database process gets spawned for each volume, you're probably better off using cdb for sharing home directories for a larger number of users.
@@ -75,34 +75,34 @@ Access to the CNID database is restricted to the cnid_dbd daemon process. afpd p
 This is the default backend starting with Netatalk 2.1.
 
 ### tdb
-tdb is another persistent CNID database, it's Samba's Trivial Database. It could be used instead of cdb for user volumes.
+tdb is another persistent CNID database, it's Samba's *Trivial Database*. It could be used instead of cdb for user volumes.
 
 * Important
-Only ever use it for volumes that are not shared and accessed by multiple clients at once!
+Only ever use it for volumes that are *not* shared and accessed by multiple clients at once!
 
 This backend is also used internally (as in-memory CNID database) as a fallback in case opening the primary database can't be opened, because tdb can work as in-memory database. This of course means upon restart the CNIDs are gone.
 
 ### last
-The last backend is a semi-persistent backend. IDs will be reused and, what is much worse, you can get duplicate IDs. You should use it for sharing cdroms only, don't use it for sharing normal volumes.
+The last backend is a semi-persistent backend. IDs will be reused and, what is much worse, you can get duplicate IDs. You should use it for sharing cdroms only, *don't* use it for sharing normal volumes.
 
 # Charsets/Unicode
 ## Why Unicode?
-Internally, computers don't know anything about characters and texts, they only know numbers. Therefore, each letter is assigned a number. A character set, often referred to as charset or codepage, defines the mappings between numbers and letters.
+Internally, computers don't know anything about characters and texts, they only know numbers. Therefore, each letter is assigned a number. A character set, often referred to as *charset* or *codepage*, defines the mappings between numbers and letters.
 
 If two or more computer systems need to communicate with each other, the have to use the same character set. In the 1960s the ASCII (American Standard Code for Information Interchange) character set was defined by the American Standards Association. The original form of ASCII represented 128 characters, more than enough to cover the English alphabet and numerals. Up to date, ASCII has been the normative character scheme used by computers.
 
 Later versions defined 256 characters to produce a more international fluency and to include some slightly esoteric graphical characters. Using this mode of encoding each character takes exactly one byte. Obviously, 256 characters still wasn't enough to map all the characters used in the various languages into one character set.
 
-As a result localized character sets were defined later, e.g the ISO-8859 character sets. Most operating system vendors introduced their own characters sets to satisfy their needs, e.g. IBM defined the codepage 437 (DOSLatinUS), Apple introduced the MacRoman codepage and so on. The characters that were assigned number larger than 127 were referred to as extended characters. These character sets conflict with another, as they use the same number for different characters, or vice versa.
+As a result localized character sets were defined later, e.g the ISO-8859 character sets. Most operating system vendors introduced their own characters sets to satisfy their needs, e.g. IBM defined the *codepage 437 (DOSLatinUS)*, Apple introduced the *MacRoman* codepage and so on. The characters that were assigned number larger than 127 were referred to as *extended* characters. These character sets conflict with another, as they use the same number for different characters, or vice versa.
 
 Almost all of those characters sets defined 256 characters, where the first 128 (0-127) character mappings are identical to ASCII. As a result, communication between systems using different codepages was effectively limited to the ASCII charset.
 
-To solve this problem new, larger character sets were defined. To make room for more character mappings, these character sets use at least 2 bytes to store a character. They are therefore referred to as multibyte character sets.
+To solve this problem new, larger character sets were defined. To make room for more character mappings, these character sets use at least 2 bytes to store a character. They are therefore referred to as *multibyte* character sets.
 
 One standardized multibyte charset encoding scheme is known as [Unicode](http://www.unicode.org/). A big advantage of using a multibyte charset is that you only need one. There is no need to make sure two computers use the same charset when they are communicating.
 
 ## character sets used by Apple
-In the past, Apple clients used single-byte charsets to communicate over the network. Over the years Apple defined a number of codepages, western users will most likely be using the MacRoman codepage.
+In the past, Apple clients used single-byte charsets to communicate over the network. Over the years Apple defined a number of codepages, western users will most likely be using the *MacRoman* codepage.
 
 Codepages defined by Apple include:
 
@@ -125,11 +125,11 @@ Codepages defined by Apple include:
 
 Starting with Mac OS X and AFP3, [UTF-8](http://www.utf-8.com/) is used. UTF-8 encodes Unicode characters in an ASCII compatible way, each Unicode character is encoded into 1-6 ASCII characters. UTF-8 is therefore not really a charset itself, it's an encoding of the Unicode charset.
 
-To complicate things, Unicode defines several [normalization](http://www.unicode.org/reports/tr15/index.html) forms. While [samba](http://www.samba.org/) uses precomposed Unicode, which most Unix tools prefer as well, Apple decided to use the decomposed normalization.
+To complicate things, Unicode defines several [*normalization*](http://www.unicode.org/reports/tr15/index.html) forms. While [Samba](http://www.samba.org/) uses *precomposed* Unicode, which most Unix tools prefer as well, Apple decided to use the decomposed normalization.
 
-For example lets take the German character 'ä'. Using the precomposed normalization, Unicode maps this character to 0xE4. In decomposed normalization, 'ä' is actually mapped to two characters, 0x61 and 0x308. 0x61 is the mapping for an 'a', 0x308 is the mapping for a COMBINING DIAERESIS.
+For example lets take the German character 'ä'. Using the precomposed normalization, Unicode maps this character to 0xE4. In decomposed normalization, 'ä' is actually mapped to two characters, 0x61 and 0x308. 0x61 is the mapping for an 'a', 0x308 is the mapping for a *COMBINING DIAERESIS*.
 
-Netatalk refers to precomposed UTF-8 as UTF8 and to decomposed UTF-8 as UTF8-MAC.
+Netatalk refers to precomposed UTF-8 as *UTF8* and to decomposed UTF-8 as *UTF8-MAC*.
 
 ## afpd and character sets
 To support new AFP 3.x and older AFP 2.x clients at the same time, afpd needs to be able to convert between the various charsets used. AFP 3.x clients always use UTF8-MAC, AFP 2.x clients use one of the Apple codepages.
@@ -153,14 +153,14 @@ afpd handles three different character set options:
 This is the codepage used internally by your operating system. If not specified and your system support Unix locales, afpd tries to detect the codepage, otherwise it defaults to ASCII. afpd uses this codepage to read its configuration files, so you can use extended characters for volume names, login messages, etc. see afpd.conf(5).
 
 ### maccodepage
-As already mentioned, older MacOS clients (up to AFP 2.2) use codepages to communicate with afpd. However, there is no support for negotiating the codepage used by the client in the AFP protocol. If not specified otherwise, afpd assumes the MacRoman codepage is used. In case you're clients use another codepage, e.g. MacCyrillic, you'll have to explicitly configure this. see afpd.conf(5).
+As already mentioned, older MacOS clients (up to AFP 2.2) use codepages to communicate with afpd. However, there is no support for negotiating the codepage used by the client in the AFP protocol. If not specified otherwise, afpd assumes the MacRoman codepage is used. In case you're clients use another codepage, e.g. *MacCyrillic*, you'll **have** to explicitly configure this. see [afpd.conf(5)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/afpd.conf.txt).
 
 ### volcharset
 This defines the charset afpd should use for filenames on disk. The default is UTF8. If you have [iconv](http://www.gnu.org/software/libiconv/) installed, you can use any iconv provided charset as well.
 
-afpd needs a way to preserve extended macintosh characters, or characters illegal in unix filenames, when saving files on a unix filesystem. Earlier versions used the the so called CAP encoding. An extended character (>0x7F) would be converted to a :xx hex sequence, e.g. the Apple Logo (MacRoman: 0XF0) was saved as :f0. Some special characters will be converted as to :xx notation as well. '/' will be encoded to :2f, if -usedots is not specified, a leading dot '.' will be encoded as :2e. Even though this version now uses UTF-8 as the default encoding for filenames, special characters, like '/' and a leading '.' will still be CAP style encoded. For western users another useful setting could be -volcharset ISO-8859-15.
+afpd needs a way to preserve extended macintosh characters, or characters illegal in unix filenames, when saving files on a unix filesystem. Earlier versions used the the so called CAP encoding. An extended character (>0x7F) would be converted to a :xx hex sequence, e.g. the Apple Logo (MacRoman: 0XF0) was saved as :f0. Some special characters will be converted as to :xx notation as well. '/' will be encoded to :2f, if -usedots is not specified, a leading dot '.' will be encoded as :2e. Even though this version now uses UTF-8 as the default encoding for filenames, special characters, like '/' and a leading '.' will still be CAP style encoded. For western users another useful setting could be `-volcharset ISO-8859-15`.
 
-If a character cannot be converted from the mac codepage to the selected volcharset, afpd will save it as a CAP encoded character. For AFP3 clients, afpd will convert the UTF-8 character to maccodepage first. If this conversion fails, you'll receive a -50 error on the mac. Note: Whenever you can, please stick with the default UTF-8 volume format. see AppleVolumes.default(5).
+If a character cannot be converted from the mac codepage to the selected volcharset, afpd will save it as a CAP encoded character. For AFP3 clients, afpd will convert the UTF-8 character to *maccodepage* first. If this conversion fails, you'll receive a -50 error on the mac. *Note:* Whenever you can, please stick with the default UTF-8 volume format. See [AppleVolumes.default(5)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/AppleVolumes.default.txt).
 
 # Authentication
 ## AFP authentication basics
@@ -181,21 +181,21 @@ There exist other optional UAMs as well:
 
 * "PGPuam 1.0" UAM (PGP-based authentication for pre-Mac OS X clients. You'll also need the [PGPuam client](http://www.vmeng.com/vinnie/papers/pgpuam.html) to let this work)
 
-You'll have to add "--enable-pgp-uam" to your configure switches to have this UAM available.
+You'll have to add "`--enable-pgp-uam`" to your configure switches to have this UAM available.
 
 * "Kerberos IV"/"AFS Kerberos" UAMs (suitable to use [Kerberos v4 based authentication](http://web.mit.edu/macdev/KfM/Common/Documentation/faq.html) and AFS file servers)
 
-Use "--enable-krb4-uam" at compile time to activate the build of this UAM.
+Use "`--enable-krb4-uam`" at compile time to activate the build of this UAM.
 
 * "Client Krb v2" UAM (Kerberos V, suitable for "Single Sign On" Scenarios with Mac OS X clients -- see below)
 
-"--enable-krbV-uam" will provide you with the ability to use this UAM.
+"`--enable-krbV-uam`" will provide you with the ability to use this UAM.
 
-You can configure which UAMs should be activated by defining $AFPD_UAM_LIST in netatalk.conf(5). afpd will log which UAMs it's using and if problems occur while activating them in either netatalk.log or syslog at startup time. asip-status.pl(1) can be used to query the available UAMs of AFP servers as well.
+You can configure which UAMs should be activated by defining $AFPD_UAM_LIST in [netatalk.conf(5)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/netatalk.conf.txt). **afpd** will log which UAMs it's using and if problems occur while activating them in either `netatalk.log` or syslog at startup time. [asip-status.pl(1)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/asip-status.pl.txt) can be used to query the available UAMs of AFP servers as well.
 
 Having a specific UAM available at the server does not automatically mean that a client can use it. Client-side support is also necessary. Fortunately this isn't such a problem these days since Mac OS X' AFP-client supports DHCAST128 from the beginning on. For older Macintoshes running Mac OS < X DHCAST128 support exists since AppleShare client 3.8.x.
 
-On Mac OS X, there exist some client-side techniques to make the AFP-client more verbose, so one can have a look what's happening while negotiating the UAMs to use. Compare with this [hint](http://article.gmane.org/gmane.network.netatalk.devel/7383/).
+On Mac OS X, there exist some client-side techniques to make the AFP-client more verbose, so one can have a look what's happening while negotiating the UAMs to use. Compare with this [hint](https://web.archive.org/web/20080312054723/http://article.gmane.org/gmane.network.netatalk.devel/7383/).
 
 ## Which UAMs to activate?
 It depends primarily on your needs and on the kind of Mac OS versions you have to support. Basically one should try to use DHCAST128 and DHX2 where possible because of its strength of password encryption.
@@ -213,9 +213,9 @@ Using the Kerberos V ("Client Krb v2") UAM, it's possible to implement real sing
 For a more detailed overview over the technical implications of the different UAMs, please have a look at Apple's [File Server Security](https://web.archive.org/web/20040916191641/http://developer.apple.com/documentation/Networking/Conceptual/AFP/Chapter_1/chapter_2_section_6.html) pages.
 
 ## Using different authentication sources with specific UAMs
-Some UAMs provide the ability to use different authentication "backends", namely uams_cleartext.so, uams_dhx.so and uams_dhx2.so. They can use either classic Unix passwords from /etc/passwd (/etc/shadow) or PAM if the system supports that. uams_cleartext.so can be symlinked to either uams_passwd.so or uams_pam.so, uams_dhx.so to uams_dhx_passwd.so or uams_dhx_pam.so and uams_dhx2.so to uams_dhx2_passwd.so or uams_dhx2_pam.so.
+Some UAMs provide the ability to use different authentication "backends", namely `uams_cleartext.so`, `uams_dhx.so` and `uams_dhx2.so`. They can use either classic Unix passwords from `/etc/passwd` (`/etc/shadow`) or PAM if the system supports that. `uams_cleartext.so` can be symlinked to either `uams_passwd.so` or `uams_pam.so`, `uams_dhx.so` to `uams_dhx_passwd.so` or `uams_dhx_pam.so` and `uams_dhx2.so` to `uams_dhx2_passwd.so` or `uams_dhx2_pam.so`.
 
-So, if it looks like this in Netatalk's UAMs folder (per default /etc/netatalk/uams/):
+So, if it looks like this in Netatalk's UAMs folder (per default `/etc/netatalk/uams/`):
 
 ```
 uams_clrtxt.so -> uams_pam.so
@@ -248,22 +248,22 @@ This works since the first AFP servers that spoke "AFP over TCP" appeared in net
 ```
 ssh -l $USER $SERVER -L 10548:127.0.0.1:548 sleep 3000
 ```
-After establishing the tunnel one will use "afp://127.0.0.1:10548" in the "Connect to server" dialog. All AFP traffic including the initial connection attempts will be sent encrypted over the wire since the local AFP client will connect to the Mac's local port 10548 which will be forwarded to the remote server's AFP port (we used the default 548) over SSH.
+After establishing the tunnel one will use "`afp://127.0.0.1:10548`" in the "Connect to server" dialog. All AFP traffic including the initial connection attempts will be sent encrypted over the wire since the local AFP client will connect to the Mac's local port 10548 which will be forwarded to the remote server's AFP port (we used the default 548) over SSH.
 
-These sorts of tunnels are an ideal solution if you've to access an AFP server providing weak authentications mechanisms through the Internet without having the ability to use a "real" VPN. Note that you can let ssh compress the data by using its "-C" switch and that the tunnel endpoints can be different from both AFP client and server (compare with the SSH documentation for details).
+These sorts of tunnels are an ideal solution if you've to access an AFP server providing weak authentications mechanisms through the Internet without having the ability to use a "real" VPN. Note that you can let **ssh** compress the data by using its "-C" switch and that the tunnel endpoints can be different from both AFP client and server (compare with the SSH documentation for details).
 
 ## Automatically establishing a tunneled AFP connection
 From Mac OS X 10.2 to 10.4, Apple added an "Allow Secure Connections Using SSH" checkbox to the "Connect to Server" dialog. The idea behind: When the server signals that it can be contacted by SSH then Mac OS X' AFP client tries to establish the tunnel and automagically sends all AFP traffic through it.
 
-But it took until the release of Mac OS X 10.3 that this feature worked the first time... partly. In case, the SSH tunnel can't be established the AFP client silently fell back to an unencrypted AFP connection attempt.
+But it took until the release of Mac OS X 10.3 that this feature worked the first time... partly. In case, the SSH tunnel can't be established the AFP client **silently** fell back to an unencrypted AFP connection attempt.
 
-Netatalk's afpd will report that it is capable of handling SSH tunneled AFP requests, when both -advertise_ssh and -fqdn options are set in afpd.conf(5) (double check with asip-status.pl(1) after you restarted afpd when you made changes to the settings). But there are a couple of reasons why you don't want to use this option at all:
+Netatalk's afpd will report that it is capable of handling SSH tunneled AFP requests, when both `-advertise_ssh` and `-fqdn` options are set in afpd.conf(5) (double check with asip-status.pl(1) after you restarted afpd when you made changes to the settings). But there are a couple of reasons why you don't want to use this option at all:
 
 Tunneling TCP over TCP (as SSH does) is not the best idea. There exist better solutions like VPNs based on the IP layer.
 
-Since this SSH kludge isn't a normal UAM that integrates directly into the AFP authentication mechanisms but instead uses a single flag signalling clients whether they can try to establish a tunnel or not, it makes life harder to see what's happening when things go wrong.
+Since this SSH kludge isn't a normal UAM that integrates directly into the AFP authentication mechanisms but instead uses a single flag signalling clients whether they can **try** to establish a tunnel or not, it makes life harder to see what's happening when things go wrong.
 
-You cannot control which machines are logged on by Netatalk tools like a macusers since all connection attempts seem to be made from localhost.
+You cannot control which machines are logged on by Netatalk tools like a **macusers** since all connection attempts seem to be made from localhost.
 
 On the other side you've to limit access to afpd to localhost only (TCP wrappers) and disable AFP over DDP when you want to ensure that all AFP sessions are SSH encrypted or...
 
@@ -275,13 +275,13 @@ Encrypting all AFP sessions via SSH can lead to a significantly higher load on t
 ACL support for AFP is implemented for Solaris/ZFS/NFSv4 ACLs and POSIX 1e ACLs on Linux.
 
 ### Configuration
-For a basic mode of operation where all you want to achieve is that read/write/execute permissions are displayed appropiately, taking ACLs into accout, there's nothing to configure. afpd reads ACLs on the fly, calculating effective permissions and returning the calculated permissions via the so called UARights permission bits. The client, notable the Finder uses these bits to display permissions.
+For a basic mode of operation where all you want to achieve is that read/write/execute permissions are displayed appropiately, taking ACLs into accout, there's nothing to configure. afpd reads ACLs on the fly, calculating effective permissions and returning the calculated permissions via the so called *UARights* permission bits. The client, notable the Finder uses these bits to display permissions.
 
 If you want to be able to display ACLs on the client, things get more involed as you must then setup both client and server to be part on a authentication domain (eg LDAP, OpenDirectory). The reason is, that in OS X ACLs are bound to UUIDs, not just uid's or gid's. Therefor afpd must be able to map every filesystem uid and gid to a UUID.
 
 In detail:
 
-For Solaris/ZFS: ZFS Volumes
+1. For Solaris/ZFS: ZFS Volumes
 
 You should configure a ZFS ACL know for any volume you want to use with Netatalk:
 
@@ -291,7 +291,7 @@ aclmode = passthrough (if available)
 ```
 For an explanation of what this knob doea and how to apply it, check your hosts ZFS documentation (eg man zfs).
 
-### Authentication Domain
+2. Authentication Domain
 
 Your server and the clients must be part of a security association where identity data is coming from a common source. ACLs in Darwin are based on UUIDs and so is the ACL specification in AFP 3.2. Therefor your source of identity data has to provide an attribute for every user and group where a UUID is stored as a ASCII string. In other words:
 
@@ -396,9 +396,9 @@ Netranges, you can use, include pretty small ones, eg. 42-42, to very large ones
 
 The own AppleTalk address consists of a net part and a node part (the former 16 bit, the latter 8 bit, for example 12057.143). Apple recommends using node addresses of 128 or above for servers, letting client Macs assign themselves an address faster (as they will primarily search for a node address within 1-127 in the supplied netrange). As we don't want to get in conflict with Apple servers, we prefer using node addresses of 142 or above.
 
-AppleTalk zones have nothing to do with physical networks. They're just a hint for your client's convenience, letting them locate network resources in a more comfortable/faster way. You can either use one zone name across multiple physical segments as well as more than one zone name on a single segment (and various combinations of this).
+AppleTalk zones have *nothing* to do with physical networks. They're just a hint for your client's convenience, letting them locate network resources in a more comfortable/faster way. You can either use one zone name across multiple physical segments as well as more than one zone name on a single segment (and various combinations of this).
 
-So all you have to do is to draw a network chart containing the physical segments, the netranges you want to assign to each one, the zone names you want to publish in which segments and the default zone per segment (this is always the first zone name, you supply with the "-zone" switch in atalkd.conf).
+So all you have to do is to *draw a network chart* containing the physical segments, the netranges you want to assign to each one, the zone names you want to publish in which segments and the default zone per segment (this is always the first zone name, you supply with the "-zone" switch in atalkd.conf).
 
 Given, you finished the steps outlined above, you might want to edit atalkd.conf to fit your needs.
 
@@ -461,7 +461,7 @@ In case in the network connected to eth0 lives no active seed router or one with
 By the way: It is perfectly legal to have more than one seed router connected to a network segment. But in this case, you should take care that the configuration of all connected routers is exactly the same regarding netranges, published zone names and also the "standard zone" per segment
 
 ## Printing
-Netatalk can act as both a PAP client to access AppleTalk-capable printers and a PAP server. The former by using the pap(1) utility and the latter by starting the papd(8) service.
+Netatalk can act as both a PAP client to access AppleTalk-capable printers and a PAP server. The former by using the [pap(1)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/pap.txt) utility and the latter by starting the [papd(8)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papd.txt) service.
 
 The "Printer Access Protocol" as part of the AppleTalk protocol suite is a fully 8 bit aware and bidirectional printing protocol, developed by Apple in 1985. 8 bit aware means that the whole set of bytes can be used for printing (binary encoding). This has been a great advantage compared with other protocols like Adobe's Standard Protocol to drive serial and parallel PostScript printers (compare with [Adobe TechNote 5009](https://web.archive.org/web/20041022165533/http://partners.adobe.com/asn/tech/ps/specifications.jsp)) or LPR which made only use of the lower 128 bytes for printing because the 8th bit has been reserved for control codes.
 
@@ -472,7 +472,7 @@ Netatalk's papd is able to provide AppleTalk printing services for Macintoshes o
 
 Since it is so important to answer the client's feature queries correctly, how does papd achieve this? By parsing the relevant keywords of the assigned PPD file. That said, it's always necessary to carefully choose the right PPD at the server's side.
 
-Netatalk formerly had built-in support for System V lpd printing in a way that papd saved the printed job directly into the spooldir and calls lpd afterwards, to pick up the file and do the rest. Due to incompatibilities with many lpd implementations the normal behaviour was to print directly into a pipe instead of specifying a printer by name and using lpd interaction. With Netatalk 2.0 another alternative has been implemented: direct interaction with CUPS (Note: when CUPS support is compiled in, then the SysV lpd support doesn't work at all). Detailed examples can be found in the papd.conf(5) manual page.
+Netatalk formerly had built-in support for System V lpd printing in a way that papd saved the printed job directly into the spooldir and calls **lpd** afterwards, to pick up the file and do the rest. Due to incompatibilities with many lpd implementations the normal behaviour was to print directly into a pipe instead of specifying a printer by name and using lpd interaction. With Netatalk 2.0 another alternative has been implemented: direct interaction with CUPS (Note: when CUPS support is compiled in, then the SysV lpd support doesn't work at all). Detailed examples can be found in the papd.conf(5) manual page.
 
 ### Integrating papd with SysV lpd
 Unless CUPS support has been compiled in (which is default from Netatalk 2.0 on) one simply defines the lpd queue in question by setting the pr parameter to the queue name. If no pr parameter is set, the default printer will be used.
@@ -481,7 +481,7 @@ Unless CUPS support has been compiled in (which is default from Netatalk 2.0 on)
 An alternative to the technique outlined above is to direct papd's output via a pipe into another program. Using this mechanism almost all printing systems can be driven.
 
 ### Using direct CUPS support
-Starting with Netatalk 2.0, direct CUPS integration is available. In this case, defining only a queue name as pr parameter won't invoke the SysV lpd daemon but uses CUPS instead. Unless a specific PPD has been assigned using the pd switch, the PPD configured in CUPS will be used by papd, too.
+Starting with Netatalk 2.0, direct CUPS integration is available. In this case, defining only a queue name as pr parameter won't invoke the SysV lpd daemon but uses CUPS instead. Unless a specific PPD has been assigned using the pd switch, the PPD configured in CUPS will be used by **papd**, too.
 
 There exists one special share named "cupsautoadd". If this is present in papd.conf, then all available CUPS queues will be served automagically using the parameters assigned to this global share. But subsequent printer definitions can be used to override these global settings for individual spoolers.
 
@@ -491,7 +491,7 @@ cupsautoadd:op=root:
 ```
 
 ### Using AppleTalk printers
-Netatalk's papstatus(8) can be used to query AppleTalk printers, pap(1) to print to them. With psf(8) there exists a lpd filter program suitable for converting other formats (like text) to PostScript output, do page accounting and eventually change the page order using psorder(1). But these days, modern printing systems like CUPS can do the latter tasks for themselves in a more reliable way.
+Netatalk's [papstatus(8)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papstatus.txt) can be used to query AppleTalk printers, pap(1) to print to them. With psf(8) there exists a lpd filter program suitable for converting other formats (like text) to PostScript output, do page accounting and eventually change the page order using psorder(1). But these days, modern printing systems like CUPS can do the latter tasks for themselves in a more reliable way.
 
 pap can be used stand-alone or as part of an output filter or a CUPS backend (which is the preferred method since one does not have to deal with all the options).
 
@@ -500,7 +500,7 @@ pap can be used stand-alone or as part of an output filter or a CUPS backend (wh
 ```
 pap -p"ColorLaserWriter 16/600@*" /usr/share/doc/gs/examples/tiger.ps
 ```
-The file /usr/share/doc/gs/examples/tiger.ps is sent to a printer called "ColorLaserWriter 16/600" in the standard zone "*". The device type is "LaserWriter" (can be suppressed since it is the default).
+The file `/usr/share/doc/gs/examples/tiger.ps` is sent to a printer called "ColorLaserWriter 16/600" in the standard zone "*". The device type is "LaserWriter" (can be suppressed since it is the default).
 
 
 ### Example 3.11. pap printing to a non-PostScript printer
@@ -513,7 +513,7 @@ GhostScript is used to convert a PostScript job to PCL3 output suitable for a Co
 
 ## Time Services
 ### Using Netatalk as a time server for Macintoshes
-Timelord, an AppleTalk based time server, is useful on Classic Mac OS clients that do not support NTP.
+**Timelord**, an AppleTalk based time server, is useful on Classic Mac OS clients that do not support NTP.
 
 The Macintosh version of the Timelord server was originally developed at the [University of Melbourne](https://web.archive.org/web/20010303220117/http://www.cs.mu.oz.au/appletalk/readmes/TMLD.README.html), then eventually reverse engineered as the `timelord` daemon for Netatalk.
 
@@ -522,9 +522,9 @@ In order to synchronize the Macintosh system time with timelord, install the [Ta
 For further information please have a look at the timelord(8) manual page.
 
 # Starting and stopping Netatalk
-The Netatalk distribution comes with several operating system specific startup script templates that are tailored according to the options given to the "configure" script before compiling. Currently, templates are provided for RedHat, SuSE, Gentoo, Debian, NetBSD, and Solaris. In addition, a cross-platform systemd template is provided. You can select to install the generated startup script(s) by specifying a system type to "configure". To automatically install startup scripts for e.g. the cross-platform systemd templates pass the --enable-systemd option to "configure".
+The Netatalk distribution comes with several operating system specific startup script templates that are tailored according to the options given to the "configure" script before compiling. Currently, templates are provided for RedHat, SuSE, Gentoo, Debian, NetBSD, and Solaris. In addition, a cross-platform systemd template is provided. You can select to install the generated startup script(s) by specifying a system type to "configure". To automatically install startup scripts for e.g. the cross-platform systemd templates pass the `--enable-systemd` option to "configure".
 
-Some of the scripts can be further parametrized by the configuration file netatalk.conf (described in the netatalk.conf(5) manual page), some obtain that information in another, operating system specific way (like NetBSD, Debian and so on).
+Some of the non-systemd scripts can be further parametrized by the configuration file netatalk.conf (described in the netatalk.conf(5) manual page), some obtain that information in another, operating system specific way (like NetBSD, Debian and so on).
 
 Since new releases of Linux distributions appear all the time and the startup procedure for the other systems mentioned above might change as well, it is probably a good idea to not blindly install a startup script but to look at it first to see if it will work on your system. If you use Netatalk as part of a fixed setup, like a Linux distribution, an RPM or a BSD package, things will probably have been arranged properly for you. The following therefore applies mostly for people who have compiled Netatalk themselves.
 
@@ -537,4 +537,4 @@ The following daemons need to be started by whatever startup script mechanism is
 * cnid_metad (if the dbd CNID backend is used)
 * afpd
 
-Additionally, make sure that the various configuration files (afpd.conf, AppleVolumes.default, papd.conf etc.) are in the right place and that netatalk.conf (if used) contains the right entries. If you want e.g. papd to be started using this mechanism, set the environment variable "PAPD_RUN" to "yes" in netatalk.conf. See the manual pages for details.
+Additionally, make sure that the various configuration files (`afpd.conf`, `AppleVolumes.default`, `papd.conf` etc.) are in the right place and that `netatalk.conf` (if used) contains the right entries. If you want e.g. papd to be started using this mechanism, set the environment variable "`PAPD_RUN`" to "`yes`" in netatalk.conf. See the manual pages for details.
