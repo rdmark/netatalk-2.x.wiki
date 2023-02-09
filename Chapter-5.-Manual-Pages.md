@@ -1,4 +1,4 @@
-A repository of plain text representations of Netatalk's Unix manual pages.
+This is a collection of plain text representations of Netatalk's Unix manual pages.
 
 * [ad](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/ad.txt) — Netatalk compatible UNIX file utility suite.
 * [aecho](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/aecho.txt) — send AppleTalk Echo Protocol packets to network hosts
