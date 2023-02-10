@@ -1,5 +1,3 @@
-Welcome to the Netatalk-2.x wiki!
-
 # What is Netatalk 2.x?
 Netatalk is an open source implementation of AFP, Apple's legacy file sharing protocol, originally standing for AppleTalk Filing Protocol. This is what classic Mac OS as well as earlier versions of Mac OS X (until 10.8) uses for file sharing, when Apple deprecated AFP in favor of Samba.
 
