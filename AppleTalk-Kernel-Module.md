@@ -1,7 +1,7 @@
 # AppleTalk Kernel Module
 Netatalk relies on AppleTalk support in the kernel to make use of the DDP layer. The ```atalkd``` daemon will attempt to dynamically load the kernel module if not detected, and error out if all attempts fail. You can still use the DSI layer (TCP/IP) without an AppleTalk kernel module.
 
-At the time of writing, Linux and NetBSD are known to have officially maintained AppleTalk kernel modules. There is code for a Solaris kernel module in the Netatalk source tree.
+At the time of writing, Linux and NetBSD are known to have officially maintained AppleTalk kernel modules. At least Debian Linux (as of Bullseye) comes with the kernel module compiled in by default. There is code for a Solaris kernel module in the Netatalk source tree.
 
 ## Linux
 
