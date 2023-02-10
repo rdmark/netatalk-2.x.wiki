@@ -17,7 +17,7 @@ This is a collection of plain text representations of Netatalk's Unix manual pag
 * [atalkd.conf](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/atalkd.conf.5.txt) — Configuration file used by atalkd(8) to determine the interfaces used by the master Netatalk daemon
 * [atalk_aton](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/atalk_aton.3.txt) — AppleTalk address parsing
 * [cnid_dbd](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/cnid_dbd.8.txt) — implement access to CNID databases through a dedicated daemon process
-* [cnid_metad](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/cnid_metad8..txt) — start cnid_dbd daemons on request
+* [cnid_metad](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/cnid_metad.8.txt) — start cnid_dbd daemons on request
 * [dbd](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/dbd.1.txt) — CNID database maintenance
 * [getzones](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/getzones.1.txt) — list AppleTalk zone names
 * [macusers](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/macusers.1.txt) — List the users connecting via AFP
