@@ -28,8 +28,8 @@ This is a collection of plain text representations of Netatalk's Unix manual pag
 * [netatalk-config](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/netatalk-config.1.txt) — script to get information about the installed version of netatalk
 * [pap](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/pap.txt) — client interface to remote printers using Printer Access Protocol
 * [papd](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papd.txt) — AppleTalk print server daemon
-* [papd.conf](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papd.conf.txt) — Configuration file used by papd(8) to determine the configuration of printers used by the Netatalk printing daemon
-* [papstatus](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papstatus.txt) — get the status of an AppleTalk-connected printer
+* [papd.conf](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papd.conf.5.txt) — Configuration file used by papd(8) to determine the configuration of printers used by the Netatalk printing daemon
+* [papstatus](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papstatus.8.txt) — get the status of an AppleTalk-connected printer
 * [psf](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/psf.1.txt) — PostScript filter
 * [psorder](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/psorder.1.txt) — PostScript pageorder filter
 * [timelord](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/timelord.8.txt) — Macintosh time server daemon
