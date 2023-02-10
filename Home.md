@@ -10,5 +10,5 @@ Welcome to the Netatalk-2.x wiki!
 
 # Links
 * [FAQ](https://github.com/Netatalk/Netatalk/wiki/FAQ)
-* [Using GDB To Find The Cause Of A Crash](https://github.com/Netatalk/Netatalk/wiki/Using-GDB-To-Find-The-Cause-Of-A-Crash)
+* [Using GDB to Analyze a Crash](https://github.com/Netatalk/Netatalk/wiki/Using-GDB-to-Analyze-a-Crash)
 * [Special Files and Folders](https://github.com/Netatalk/Netatalk/wiki/Special-Files-and-Folders)
