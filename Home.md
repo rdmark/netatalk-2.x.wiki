@@ -5,7 +5,7 @@ As of Netatalk 3.0, support for Apple's legacy AppleTalk (DDP) protocol was drop
 
 One major motivation for keeping Netatalk 2.2 alive, is the ability to understand both AppleTalk (DDP) and TCP/IP (DSI) which allows it to serve as a bridge between very old Apple II and Mac systems, and modern macOS and other systems that understand AFP.
 
-# Netatalk 2 Manual
+# Netatalk Manual
 1. [Introduction to Netatalk](wiki/Chapter-1.-Introduction-to-Netatalk)
 1. [Installation](wiki/Chapter-2.-Installation)
 1. [Setting up Netatalk](wiki/Chapter-3.-Setting-up-Netatalk)
