@@ -30,7 +30,7 @@ This is a collection of plain text representations of Netatalk's Unix manual pag
 * [papd](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papd.txt) — AppleTalk print server daemon
 * [papd.conf](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papd.conf.5.txt) — Configuration file used by papd(8) to determine the configuration of printers used by the Netatalk printing daemon
 * [papstatus](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/papstatus.8.txt) — get the status of an AppleTalk-connected printer
-* [psf](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/psf.1.txt) — PostScript filter
+* [psf](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/psf.8.txt) — PostScript filter
 * [psorder](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/psorder.1.txt) — PostScript pageorder filter
 * [timelord](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/timelord.8.txt) — Macintosh time server daemon
 * [uniconv](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/uniconv.1.txt) — convert Netatalk volume encoding
