@@ -14,9 +14,14 @@ One major motivation for keeping Netatalk 2.2 alive, is the ability to understan
 1. [Legal Notice](wiki/Legal-Notice)
 
 # Links
+## Other Netatalk Versions
+* [Upstream Netatalk](https://github.com/Netatalk/Netatalk/tree/branch-netatalk-2-2), the 2.2 branch of the mother project
+* [Netatalk-Classic](https://github.com/christopherkobayashi/netatalk-classic), an AppleTalk-only fork of Netatalk
+* [Netatalk3](https://github.com/cmeh/Netatalk3), a macOS port of Netatalk
+
+## External Resources
 * [FAQ](https://github.com/Netatalk/Netatalk/wiki/FAQ)
 * [Using GDB to Analyze a Crash](https://github.com/Netatalk/Netatalk/wiki/Using-GDB-to-Analyze-a-Crash)
 * [Special Files and Folders](https://github.com/Netatalk/Netatalk/wiki/Special-Files-and-Folders)
 * [Classic Mac Networking](http://www.applefool.com/se30/) guide by Mk.558
-* [Netatalk-Classic](https://github.com/christopherkobayashi/netatalk-classic), an AppleTalk-only fork of Netatalk
 * [Netatalk integration with PiSCSI](https://github.com/PiSCSI/piscsi/wiki/AFP-File-Sharing)
