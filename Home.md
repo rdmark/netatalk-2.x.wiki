@@ -22,8 +22,8 @@ One major motivation for keeping Netatalk 2.2 alive, is the ability to understan
 ## Adjacent Projects
 * [macipgw](https://macipgw.sourceforge.io), MacIP Gateway for Netatalk on FreeBSD
 * Linux port of [macipgw](https://github.com/jasonking3/macipgw)
-* [A2SERVER](https://github.com/RasppleII/a2server), distribution build on top of Debian, Netatalk, and macipgw
-* [MacIP](https://www.macip.net), another distribution build on top of Debian, Netatalk, and macipgw
+* [A2SERVER](https://github.com/RasppleII/a2server), distribution built on top of Debian, Netatalk, and macipgw
+* [MacIP](https://www.macip.net), another distribution built on top of Debian, Netatalk, and macipgw
 
 ## External Resources
 * [FAQ](https://github.com/Netatalk/Netatalk/wiki/FAQ)
