@@ -19,6 +19,12 @@ One major motivation for keeping Netatalk 2.2 alive, is the ability to understan
 * [Netatalk-Classic](https://github.com/christopherkobayashi/netatalk-classic), an AppleTalk-only fork of Netatalk
 * [Netatalk3](https://github.com/cmeh/Netatalk3), a macOS port of Netatalk
 
+## Adjacent Projects
+* [macipgw](https://macipgw.sourceforge.io), MacIP Gateway for Netatalk on FreeBSD
+* Linux port of [macipgw](https://github.com/jasonking3/macipgw)
+* [A2SERVER](https://github.com/RasppleII/a2server), distribution build on top of Debian, Netatalk, and macipgw
+* [MacIP](https://www.macip.net), another distribution build on top of Debian, Netatalk, and macipgw
+
 ## External Resources
 * [FAQ](https://github.com/Netatalk/Netatalk/wiki/FAQ)
 * [Using GDB to Analyze a Crash](https://github.com/Netatalk/Netatalk/wiki/Using-GDB-to-Analyze-a-Crash)
