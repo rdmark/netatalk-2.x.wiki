@@ -17,7 +17,7 @@ One major motivation for keeping Netatalk 2.2 alive, is the ability to understan
 ## Other Netatalk Versions
 * [Upstream Netatalk](https://github.com/Netatalk/Netatalk/tree/branch-netatalk-2-2), the 2.2 branch of the mother project
 * [Netatalk-Classic](https://github.com/christopherkobayashi/netatalk-classic), an AppleTalk-only fork of Netatalk
-* [Netatalk3](https://github.com/cmeh/Netatalk3), a macOS port of Netatalk
+* A [macOS port of Netatalk 3](https://github.com/dgsga/netatalk)
 
 ## Adjacent Projects
 * [macipgw](https://macipgw.sourceforge.io), MacIP Gateway for Netatalk on FreeBSD
