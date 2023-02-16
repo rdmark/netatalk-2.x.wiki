@@ -31,3 +31,4 @@ One major motivation for keeping Netatalk 2.2 alive, is the ability to understan
 * [Special Files and Folders](https://github.com/Netatalk/Netatalk/wiki/Special-Files-and-Folders)
 * [Classic Mac Networking](http://www.applefool.com/se30/) guide by Mk.558
 * [Netatalk integration with PiSCSI](https://github.com/PiSCSI/piscsi/wiki/AFP-File-Sharing)
+* [Differences between AFP versions](https://developer.apple.com/library/archive/documentation/Networking/Conceptual/AFP/AFPVersionDifferences/AFPVersionDifferences.html)
