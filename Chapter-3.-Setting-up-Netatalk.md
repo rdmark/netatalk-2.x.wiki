@@ -22,7 +22,7 @@ Format: - [options] to specify options for the default server and/or "Server nam
 Leaving the afpd.conf file empty equals to the following configuration:
 
 ```
-- -tcp -noddp -uamlist uams_dhx.so,uams_dhx2.so -nosavepassword
+- -transall -uamlist uams_clrtxt.so,uams_dhx2.so
 ```
 For a more detailed explanation of the available options, please refer to the afpd.conf(5) man page.
 
@@ -30,6 +30,12 @@ For a more detailed explanation of the available options, please refer to the af
 The AppleVolumes.default file is used to define volumes that will by default be shown to all users, including users logged in as guest. A volume will not be presented in the chooser, if the user has no read access to the specified volume path.
 
 You can limit access to a specific volume by using the `allow` and `deny` options.
+
+A simple way to share a specific subdir in your home dir, after creating the subdir `afpshare`:
+
+```
+/home/[yourusername]/afpshare "AFP Share"
+```
 
 For a more detailed explanation of the available options, please refer to the AppleVolumes.default(5) man page.
 
@@ -66,24 +72,10 @@ In order to update between Netatalk releases using different BerkeleyDB library 
 
 Note that the first version to appear *after* Netatalk 2.1 i.e. Netatalk 2.1.1, will support BerkeleyDB updates on the fly without manual intervention. In other words Netatalk 2.1 does contain code to prepare the BerkeleyDB database for upgrades and to upgrade it in case it has been prepared before. That means it can't upgrade a 2.0.x version because that one didn't prepare the database.
 
-### cdb
-The "concurrent database" backend is based on sleepycat's Berkeley DB. With this backend, several afpd daemons access the CNID database directly. Berkeley DB locking is used to synchronize access, if more than one afpd process is active for a volume. The drawback is, that the crash of a single afpd process might corrupt the database. cdb should only be used when sharing home directories for a larger number of users and it has been determined that a large number of **cnid_dbd** processes is problematic.
-
 ### dbd
 Access to the CNID database is restricted to the cnid_dbd daemon process. afpd processes communicate with the daemon for database reads and updates. The probability for database corruption is practically zero. As a database process gets spawned for each volume, you're probably better off using cdb for sharing home directories for a larger number of users.
 
 This is the default backend starting with Netatalk 2.1.
-
-### tdb
-tdb is another persistent CNID database, it's Samba's *Trivial Database*. It could be used instead of cdb for user volumes.
-
-* Important
-Only ever use it for volumes that are *not* shared and accessed by multiple clients at once!
-
-This backend is also used internally (as in-memory CNID database) as a fallback in case opening the primary database can't be opened, because tdb can work as in-memory database. This of course means upon restart the CNIDs are gone.
-
-### last
-The last backend is a semi-persistent backend. IDs will be reused and, what is much worse, you can get duplicate IDs. You should use it for sharing cdroms only, *don't* use it for sharing normal volumes.
 
 # Charsets/Unicode
 ## Why Unicode?
@@ -177,20 +169,6 @@ Netatalk supports the following ones by default:
 * "DHCAST128" UAM (stronger password encryption)
 * "DHX2" UAM (successor of DHCAST128)
 
-There exist other optional UAMs as well:
-
-* "PGPuam 1.0" UAM (PGP-based authentication for pre-Mac OS X clients. You'll also need the [PGPuam client](http://www.vmeng.com/vinnie/papers/pgpuam.html) to let this work)
-
-You'll have to add "`--enable-pgp-uam`" to your configure switches to have this UAM available.
-
-* "Kerberos IV"/"AFS Kerberos" UAMs (suitable to use [Kerberos v4 based authentication](http://web.mit.edu/macdev/KfM/Common/Documentation/faq.html) and AFS file servers)
-
-Use "`--enable-krb4-uam`" at compile time to activate the build of this UAM.
-
-* "Client Krb v2" UAM (Kerberos V, suitable for "Single Sign On" Scenarios with Mac OS X clients -- see below)
-
-"`--enable-krbV-uam`" will provide you with the ability to use this UAM.
-
 You can configure which UAMs should be activated by defining $AFPD_UAM_LIST in [netatalk.conf(5)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/netatalk.conf.txt). **afpd** will log which UAMs it's using and if problems occur while activating them in either `netatalk.log` or syslog at startup time. [asip-status.pl(1)](https://raw.githubusercontent.com/rdmark/Netatalk-2.x/branch-netatalk-2-x/doc/manpages/asip-status.pl.txt) can be used to query the available UAMs of AFP servers as well.
 
 Having a specific UAM available at the server does not automatically mean that a client can use it. Client-side support is also necessary. Fortunately this isn't such a problem these days since Mac OS X' AFP-client supports DHCAST128 from the beginning on. For older Macintoshes running Mac OS < X DHCAST128 support exists since AppleShare client 3.8.x.
@@ -207,8 +185,6 @@ The "ClearTxt Passwrd" UAM is as bad as it sounds since passwords go unencrypted
 Since "Randnum exchange"/"2-Way Randnum exchange" uses only 56 bit DES for encryption it should be avoided as well. Another disadvantage is the fact that the passwords have to be stored in cleartext on the server and that it doesn't integrate into both PAM scenarios or classic /etc/shadow (you have to administrate passwords separately by using the afppasswd(1) utility, if clients should use these UAMs)
 
 "DHCAST128" or "DHX2" should be a good compromise for most people since it combines stronger encryption with PAM integration.
-
-Using the Kerberos V ("Client Krb v2") UAM, it's possible to implement real single sign on scenarios using Kerberos tickets. The password is not sent over the network. Instead, the user password is used to decrypt a service ticket for the appleshare server. The service ticket contains an encryption key for the client and some encrypted data (which only the appleshare server can decrypt). The encrypted portion of the service ticket is sent to the server and used to authenticate the user. Because of the way that the afpd service principal detection is implemented, this authentication method is vulnerable to man-in-the-middle attacks.
 
 For a more detailed overview over the technical implications of the different UAMs, please have a look at Apple's [File Server Security](https://web.archive.org/web/20040916191641/http://developer.apple.com/documentation/Networking/Conceptual/AFP/Chapter_1/chapter_2_section_6.html) pages.
 
@@ -229,15 +205,13 @@ A small overview of the most common used UAMs.
 
 Table 3.1. Netatalk UAM overview
 
-|UAM	|No User Authent	|Cleartxt Passwrd	|(2-Way) Randnum exchange	|DHCAST128	|DHX2	|Client Krb v2
-|----|----|----|----|----|----|---
-|Password length	|guest access	|max. 8 characters	|max. 8 characters	|max. 64 characters	|max. 256 characters	|Kerberos tickets
-|Client support	|built-in into all Mac OS versions	|built-in in all Mac OS versions except 10.0. Has to be activated explicitly in recent Mac OS X versions	|built-in into almost all Mac OS versions	|built-in since AppleShare client 3.8.4, available as a plug-in for 3.8.3, integrated in Mac OS X' AFP client	|built-in since MacOS X 10.2	|built-in since MacOS X 10.2
-|Encryption	|Enables guest access without authentication between client and server.	|Password will be sent in cleartext over the wire. Just as bad as it sounds, therefore avoid at all if possible (note: providing NetBoot services requires the ClearTxt UAM)	|8-byte random numbers are sent over the wire, comparable with DES, 56 bits. Vulnerable to offline dictionary attack. Requires passwords in clear on the server.	|Password will be encrypted with 128 bit SSL, user will be authenticated against the server but not vice versa. Therefor weak against man-in-the-middle attacks.	|Password will be encrypted using libgcrypt with CAST 128 in CBC mode. User will be authenticated against the server but not vice versa. Therefor weak against man-in-the-middle attacks.	|Password is not sent over the network. Due to the service principal detection method, this authentication method is vulnerable to man-in-the-middle attacks.
-|Server support	|uams_guest.so	|uams_cleartxt.so	|uams_randnum.so	|uams_dhx.so	|uams_dhx2.so	|uams_gss.so
-|Password storage method	|None	|Either /etc/passwd (/etc/shadow) or PAM	|Passwords stored in clear text in a separate text file	|Either /etc/passwd (/etc/shadow) or PAM	|Either /etc/passwd (/etc/shadow) or PAM	|At the Kerberos Key Distribution Center*
-
-* Have a look at this [Kerberos overview](https://web.archive.org/web/20070705043002/http://cryptnet.net/fdp/admin/kerby-infra/en/kerby-infra.html)
+|UAM	|No User Authent	|Cleartxt Passwrd	|(2-Way) Randnum exchange	|DHCAST128	|DHX2
+|----|----|----|----|----|----
+|Password length	|guest access	|max. 8 characters	|max. 8 characters	|max. 64 characters	|max. 256 characters
+|Client support	|built-in into all Mac OS versions	|built-in in all Mac OS versions except 10.0. Has to be activated explicitly in recent Mac OS X versions	|built-in into almost all Mac OS versions	|built-in since AppleShare client 3.8.4, available as a plug-in for 3.8.3, integrated in Mac OS X' AFP client	|built-in since MacOS X 10.2
+|Encryption	|Enables guest access without authentication between client and server.	|Password will be sent in cleartext over the wire. Just as bad as it sounds, therefore avoid at all if possible (note: providing NetBoot services requires the ClearTxt UAM)	|8-byte random numbers are sent over the wire, comparable with DES, 56 bits. Vulnerable to offline dictionary attack. Requires passwords in clear on the server.	|Password will be encrypted with 128 bit SSL, user will be authenticated against the server but not vice versa. Therefor weak against man-in-the-middle attacks.	|Password will be encrypted using libgcrypt with CAST 128 in CBC mode. User will be authenticated against the server but not vice versa. Therefor weak against man-in-the-middle attacks.
+|Server support	|uams_guest.so	|uams_cleartxt.so	|uams_randnum.so	|uams_dhx.so	|uams_dhx2.so
+|Password storage method	|None	|Either /etc/passwd (/etc/shadow) or PAM	|Passwords stored in clear text in a separate text file	|Either /etc/passwd (/etc/shadow) or PAM	|Either /etc/passwd (/etc/shadow) or PAM
 
 ## SSH tunneling
 Tunneling and all sort of VPN stuff has nothing to do with AFP authentication and UAMs in general. But since Apple introduced an option called "Allow Secure Connections Using SSH" and many people tend to confuse both things, we'll speak about that here too.
@@ -269,36 +243,7 @@ On the other side you've to limit access to afpd to localhost only (TCP wrappers
 
 ...when you're using 10.2 - 10.3.3 then you get the opposite of what you'd expect: potentially unencrypted AFP communication (including logon credentials) on the network without a single notification that establishing the tunnel failed. Apple fixed that not until Mac OS X 10.3.4.
 
-Encrypting all AFP sessions via SSH can lead to a significantly higher load on the Netatalk server
-
-## ACL Support
-ACL support for AFP is implemented for Solaris/ZFS/NFSv4 ACLs and POSIX 1e ACLs on Linux.
-
-### Configuration
-For a basic mode of operation where all you want to achieve is that read/write/execute permissions are displayed appropiately, taking ACLs into accout, there's nothing to configure. afpd reads ACLs on the fly, calculating effective permissions and returning the calculated permissions via the so called *UARights* permission bits. The client, notable the Finder uses these bits to display permissions.
-
-If you want to be able to display ACLs on the client, things get more involed as you must then setup both client and server to be part on a authentication domain (eg LDAP, OpenDirectory). The reason is, that in OS X ACLs are bound to UUIDs, not just uid's or gid's. Therefor afpd must be able to map every filesystem uid and gid to a UUID.
-
-In detail:
-
-1. For Solaris/ZFS: ZFS Volumes
-
-You should configure a ZFS ACL know for any volume you want to use with Netatalk:
-
-```
-aclinherit = passthrough
-aclmode = passthrough (if available)
-```
-For an explanation of what this knob doea and how to apply it, check your hosts ZFS documentation (eg man zfs).
-
-2. Authentication Domain
-
-Your server and the clients must be part of a security association where identity data is coming from a common source. ACLs in Darwin are based on UUIDs and so is the ACL specification in AFP 3.2. Therefor your source of identity data has to provide an attribute for every user and group where a UUID is stored as a ASCII string. In other words:
-
-* you need an Open Directory Server or an LDAP server where you store UUIDs in some attribute
-* your clients must be configured to use this server
-* your server should be configured to use this server via nsswitch and PAM
-* configure Netatalk via afp_ldap.conf so that Netatalk is able to retrieve the UUID for users and groups via LDAP search queries
+Encrypting all AFP sessions via SSH can lead to a significantly higher load on the Netatalk server.
 
 # AppleTalk
 AppleTalk, the network protocol family founded by Apple, contains different protocols for different uses (address resolution, address/name mapping, service location, establishing connections, and the like)
